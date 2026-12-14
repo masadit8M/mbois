@@ -38,8 +38,16 @@ export default function StudentsPage() {
   const [newName, setNewName] = useState('');
   const [newNick, setNewNick] = useState('');
   const [newBirth, setNewBirth] = useState('2021-05-10');
+  const [newBornPlace, setNewBornPlace] = useState('Malang');
+  const [newGender, setNewGender] = useState('L');
+  const [newNis, setNewNis] = useState('');
+  const [newNisn, setNewNisn] = useState('');
   const [newClassId, setNewClassId] = useState(classList[0]?.id || '');
   const [newParentId, setNewParentId] = useState(parents[0]?.id || '');
+  const [newMotherName, setNewMotherName] = useState('');
+  const [newFatherName, setNewFatherName] = useState('');
+  const [newParentPhone, setNewParentPhone] = useState('');
+  const [newAddress, setNewAddress] = useState('');
   const [newHobby, setNewHobby] = useState('');
 
   // Modal Edit Profil & Tumbuh Kembang (TB/BB)
@@ -48,11 +56,19 @@ export default function StudentsPage() {
     name: '',
     nickname: '',
     birthDate: '',
+    bornPlace: '',
+    gender: '',
+    nis: '',
+    nisn: '',
     classId: '',
     heightCm: 105,
     weightKg: 17,
     hobby: '',
     healthNotes: '',
+    motherName: '',
+    fatherName: '',
+    parentPhone: '',
+    address: '',
   });
 
   const today = new Date().toISOString().split('T')[0];
@@ -67,6 +83,10 @@ export default function StudentsPage() {
         const match =
           stu.name?.toLowerCase().includes(q) ||
           stu.nickname?.toLowerCase().includes(q) ||
+          stu.nis?.toLowerCase().includes(q) ||
+          stu.nisn?.toLowerCase().includes(q) ||
+          stu.motherName?.toLowerCase().includes(q) ||
+          stu.fatherName?.toLowerCase().includes(q) ||
           stu.className?.toLowerCase().includes(q);
         if (!match) return false;
       }
@@ -80,11 +100,19 @@ export default function StudentsPage() {
       name: stu.name || '',
       nickname: stu.nickname || '',
       birthDate: stu.birthDate || '',
+      bornPlace: stu.bornPlace || '',
+      gender: stu.gender || '',
+      nis: stu.nis || '',
+      nisn: stu.nisn || '',
       classId: stu.classId || classList[0]?.id || '',
       heightCm: stu.heightCm || 104,
       weightKg: stu.weightKg || 16,
       hobby: stu.hobby || '',
       healthNotes: stu.healthNotes || 'Sehat, aktif, imunisasi lengkap',
+      motherName: stu.motherName || '',
+      fatherName: stu.fatherName || '',
+      parentPhone: stu.parentPhone || '',
+      address: stu.address || '',
     });
   };
 
@@ -105,13 +133,27 @@ export default function StudentsPage() {
       name: newName,
       nickname: newNick,
       birthDate: newBirth,
+      bornPlace: newBornPlace,
+      gender: newGender,
+      nis: newNis,
+      nisn: newNisn,
       classId: newClassId || classList[0]?.id,
       parentId: newParentId || parents[0]?.id,
+      motherName: newMotherName,
+      fatherName: newFatherName,
+      parentPhone: newParentPhone,
+      address: newAddress,
       hobby: newHobby,
     });
     if (ok) {
       setNewName('');
       setNewNick('');
+      setNewNis('');
+      setNewNisn('');
+      setNewMotherName('');
+      setNewFatherName('');
+      setNewParentPhone('');
+      setNewAddress('');
       setNewHobby('');
       setShowAddModal(false);
     }
@@ -214,6 +256,16 @@ export default function StudentsPage() {
                       <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-purple-100 text-purple-800">
                         {stu.className || stu.class}
                       </span>
+                      {stu.gender && (
+                        <span className={`px-2 py-0.5 rounded-full text-[10px] font-black ${stu.gender === 'P' ? 'bg-pink-100 text-pink-700' : 'bg-sky-100 text-sky-700'}`}>
+                          {stu.gender === 'P' ? '♀ Putri' : '♂ Putra'}
+                        </span>
+                      )}
+                      {stu.nis && (
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600">
+                          NIS: {stu.nis}
+                        </span>
+                      )}
                       <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-100 text-emerald-700">
                         {stuAssessments.length} Asesmen
                       </span>
@@ -222,7 +274,8 @@ export default function StudentsPage() {
                       {stu.name} {stu.nickname ? `(${stu.nickname})` : ''}
                     </h3>
                     <p className="text-[11px] font-semibold text-slate-500">
-                      Usia: {stu.age || '5 Tahun'} {stu.birthDate ? `• Lahir: ${stu.birthDate}` : ''}
+                      {stu.bornPlace ? `${stu.bornPlace}, ` : ''}{stu.birthDate || '-'} {stu.age ? `• ${stu.age}` : ''}
+                      {stu.nisn && stu.nisn !== '-' ? ` • NISN: ${stu.nisn}` : ''}
                     </p>
                   </div>
 
@@ -263,11 +316,33 @@ export default function StudentsPage() {
                   </div>
                 </div>
 
-                {/* Info Orang Tua & Presensi Hari Ini */}
+                {/* Info Orang Tua & Alamat + Presensi Hari Ini */}
+                {(stu.motherName || stu.fatherName || stu.address) && (
+                  <div className="bg-purple-50/50 rounded-xl px-3 py-2 border border-purple-100 text-[11px] text-slate-600 space-y-0.5">
+                    {(stu.motherName || stu.fatherName) && (
+                      <div>
+                        <span className="font-bold text-slate-500">Ibu / Ayah: </span>
+                        <span className="font-semibold text-slate-800">
+                          {[stu.motherName, stu.fatherName].filter(Boolean).join(' • ')}
+                        </span>
+                      </div>
+                    )}
+                    {stu.address && (
+                      <div className="truncate" title={stu.address}>
+                        <span className="font-bold text-slate-500">Alamat: </span>
+                        <span className="font-semibold text-slate-700">{stu.address}</span>
+                      </div>
+                    )}
+                  </div>
+                )}
+
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                   <div className="text-slate-600 font-semibold flex items-center gap-1.5">
                     <Phone size={12} className="text-purple-600" />
-                    <span>Ortu: <strong>{parentObj?.name || 'Wali Murid'}</strong></span>
+                    <span>
+                      Ortu: <strong>{parentObj?.name || stu.motherName || stu.fatherName || 'Wali Murid'}</strong>
+                      {(stu.parentPhone || parentObj?.phone) && (stu.parentPhone || parentObj?.phone) !== '-' ? ` (${stu.parentPhone || parentObj?.phone})` : ''}
+                    </span>
                   </div>
 
                   {isStaff ? (
@@ -351,7 +426,29 @@ export default function StudentsPage() {
                 </div>
               </div>
 
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label className="k-label">NIS</label>
+                  <input type="text" value={newNis} onChange={e => setNewNis(e.target.value)} placeholder="25011180" className="k-input" />
+                </div>
+                <div>
+                  <label className="k-label">NISN</label>
+                  <input type="text" value={newNisn} onChange={e => setNewNisn(e.target.value)} placeholder="Opsional" className="k-input" />
+                </div>
+                <div>
+                  <label className="k-label">Jenis Kelamin</label>
+                  <select value={newGender} onChange={e => setNewGender(e.target.value)} className="k-select">
+                    <option value="L">Laki-laki (L)</option>
+                    <option value="P">Perempuan (P)</option>
+                  </select>
+                </div>
+              </div>
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="k-label">Tempat Lahir</label>
+                  <input type="text" value={newBornPlace} onChange={e => setNewBornPlace(e.target.value)} className="k-input" />
+                </div>
                 <div>
                   <label className="k-label">Tanggal Lahir</label>
                   <input
@@ -361,17 +458,40 @@ export default function StudentsPage() {
                     className="k-input"
                   />
                 </div>
+              </div>
+
+              <div>
+                <label className="k-label">Kelas</label>
+                <select
+                  value={newClassId}
+                  onChange={e => setNewClassId(e.target.value)}
+                  className="k-select"
+                >
+                  {classList.map(c => (
+                    <option key={c.id} value={c.id}>{c.name} ({c.level})</option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="k-label">Kelas</label>
-                  <select
-                    value={newClassId}
-                    onChange={e => setNewClassId(e.target.value)}
-                    className="k-select"
-                  >
-                    {classList.map(c => (
-                      <option key={c.id} value={c.id}>{c.name} ({c.level})</option>
-                    ))}
-                  </select>
+                  <label className="k-label">Nama Ibu</label>
+                  <input type="text" value={newMotherName} onChange={e => setNewMotherName(e.target.value)} className="k-input" />
+                </div>
+                <div>
+                  <label className="k-label">Nama Ayah</label>
+                  <input type="text" value={newFatherName} onChange={e => setNewFatherName(e.target.value)} className="k-input" />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="k-label">No. HP Orang Tua</label>
+                  <input type="text" value={newParentPhone} onChange={e => setNewParentPhone(e.target.value)} placeholder="08..." className="k-input" />
+                </div>
+                <div>
+                  <label className="k-label">Alamat</label>
+                  <input type="text" value={newAddress} onChange={e => setNewAddress(e.target.value)} className="k-input" />
                 </div>
               </div>
 
@@ -442,6 +562,36 @@ export default function StudentsPage() {
                 </div>
               </div>
 
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label className="k-label">NIS</label>
+                  <input type="text" value={editForm.nis} onChange={e => setEditForm({ ...editForm, nis: e.target.value })} className="k-input" />
+                </div>
+                <div>
+                  <label className="k-label">NISN</label>
+                  <input type="text" value={editForm.nisn} onChange={e => setEditForm({ ...editForm, nisn: e.target.value })} className="k-input" />
+                </div>
+                <div>
+                  <label className="k-label">Jenis Kelamin</label>
+                  <select value={editForm.gender} onChange={e => setEditForm({ ...editForm, gender: e.target.value })} className="k-select">
+                    <option value="">-</option>
+                    <option value="L">Laki-laki (L)</option>
+                    <option value="P">Perempuan (P)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="k-label">Tempat Lahir</label>
+                  <input type="text" value={editForm.bornPlace} onChange={e => setEditForm({ ...editForm, bornPlace: e.target.value })} className="k-input" />
+                </div>
+                <div>
+                  <label className="k-label">Tanggal Lahir</label>
+                  <input type="date" value={editForm.birthDate} onChange={e => setEditForm({ ...editForm, birthDate: e.target.value })} className="k-input" />
+                </div>
+              </div>
+
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="k-label">Tinggi Badan (cm)</label>
@@ -461,6 +611,28 @@ export default function StudentsPage() {
                     onChange={e => setEditForm({ ...editForm, weightKg: e.target.value })}
                     className="k-input"
                   />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="k-label">Nama Ibu</label>
+                  <input type="text" value={editForm.motherName} onChange={e => setEditForm({ ...editForm, motherName: e.target.value })} className="k-input" />
+                </div>
+                <div>
+                  <label className="k-label">Nama Ayah</label>
+                  <input type="text" value={editForm.fatherName} onChange={e => setEditForm({ ...editForm, fatherName: e.target.value })} className="k-input" />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="k-label">No. HP Orang Tua</label>
+                  <input type="text" value={editForm.parentPhone} onChange={e => setEditForm({ ...editForm, parentPhone: e.target.value })} className="k-input" />
+                </div>
+                <div>
+                  <label className="k-label">Alamat</label>
+                  <input type="text" value={editForm.address} onChange={e => setEditForm({ ...editForm, address: e.target.value })} className="k-input" />
                 </div>
               </div>
 

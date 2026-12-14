@@ -1152,6 +1152,14 @@ CREATE INDEX IF NOT EXISTS idx_kbtk_bop_date ON kbtk_bop_entries (date);
 ALTER TABLE kbtk_children ADD COLUMN IF NOT EXISTS "heightCm" NUMERIC;
 ALTER TABLE kbtk_children ADD COLUMN IF NOT EXISTS "weightKg" NUMERIC;
 ALTER TABLE kbtk_children ADD COLUMN IF NOT EXISTS "healthNotes" TEXT;
+ALTER TABLE kbtk_children ADD COLUMN IF NOT EXISTS nis TEXT;
+ALTER TABLE kbtk_children ADD COLUMN IF NOT EXISTS nisn TEXT;
+ALTER TABLE kbtk_children ADD COLUMN IF NOT EXISTS gender TEXT;
+ALTER TABLE kbtk_children ADD COLUMN IF NOT EXISTS "bornPlace" TEXT;
+ALTER TABLE kbtk_children ADD COLUMN IF NOT EXISTS address TEXT;
+ALTER TABLE kbtk_children ADD COLUMN IF NOT EXISTS "motherName" TEXT;
+ALTER TABLE kbtk_children ADD COLUMN IF NOT EXISTS "fatherName" TEXT;
+ALTER TABLE kbtk_children ADD COLUMN IF NOT EXISTS "parentPhone" TEXT;
 
 ALTER TABLE kbtk_annual_programs ADD COLUMN IF NOT EXISTS "docType" TEXT DEFAULT 'prota';
 

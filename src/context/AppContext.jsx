@@ -148,6 +148,9 @@ const childToRow = (c) => ({
   "parentId": c.parentId || null, "teacherId": c.teacherId || null, photo: c.photo || null,
   "birthDate": c.birthDate || null, hobby: c.hobby || null, color: c.color || null,
   "heightCm": c.heightCm ?? null, "weightKg": c.weightKg ?? null, "healthNotes": c.healthNotes || null,
+  nis: c.nis || null, nisn: c.nisn || null, gender: c.gender || null,
+  "bornPlace": c.bornPlace || null, address: c.address || null,
+  "motherName": c.motherName || null, "fatherName": c.fatherName || null, "parentPhone": c.parentPhone || null,
   "classId": c.classId || null, branch_id: c.branchId || null
 });
 const rowToChild = (r) => ({
@@ -155,6 +158,9 @@ const rowToChild = (r) => ({
   parentId: r.parentId || null, teacherId: r.teacherId || null, photo: r.photo,
   birthDate: r.birthDate || null, hobby: r.hobby || '-', color: r.color || '#7B2FBE',
   heightCm: r.heightCm ?? 105, weightKg: r.weightKg ?? 17, healthNotes: r.healthNotes || 'Sehat, aktif, imunisasi lengkap',
+  nis: r.nis || '', nisn: r.nisn || '', gender: r.gender || '',
+  bornPlace: r.bornPlace || '', address: r.address || '',
+  motherName: r.motherName || '', fatherName: r.fatherName || '', parentPhone: r.parentPhone || '',
   classId: r.classId || null, branchId: r.branchId || r.branch_id || undefined
 });
 
@@ -542,11 +548,16 @@ export function AppProvider({ children }) {
   useEffect(() => {
     const sbUrl = import.meta.env.VITE_SUPABASE_URL || '';
     if (!supabase || !sbUrl || sbUrl.includes('placeholder-project')) return;
-    const mergeTable = async (table, localRows, toRow, fromRow, setState, sorter) => {
+    const mergeTable = async (table, localRows, toRow, fromRow, setState, sorter, cloudWinsWhenPopulated = false) => {
       try {
         const { data, error } = await supabase.from(table).select('*');
         if (error) { console.warn(`Merge ${table} gagal:`, error.message); return; }
         const cloudRows = data || [];
+        if (cloudWinsWhenPopulated && cloudRows.length > 0) {
+          const mapped = cloudRows.map(fromRow);
+          setState(sorter ? [...mapped].sort(sorter) : mapped);
+          return;
+        }
         const cloudIds = new Set(cloudRows.map(r => r.id));
         const localMap = new Map(localRows.map(r => [r.id, r]));
         const localOnly = localRows.filter(r => !cloudIds.has(r.id));
@@ -569,8 +580,9 @@ export function AppProvider({ children }) {
 
     (async () => {
       await mergeTable('kbtk_teachers', teachers, teacherToRow, rowToTeacher, setTeachers);
-      await mergeTable('kbtk_parents', parents, parentToRow, rowToParent, setParents);
-      await mergeTable('kbtk_children', childrenList, childToRow, rowToChild, setChildrenList);
+      await mergeTable('kbtk_parents', parents, parentToRow, rowToParent, setParents, null, true);
+      await mergeTable('kbtk_children', childrenList, childToRow, rowToChild, setChildrenList,
+        (a, b) => String(a.name || '').localeCompare(String(b.name || '')), true);
       await mergeTable('kbtk_classes', classes, classToRow, rowToClass, setClasses);
       await mergeTable('kbtk_broadcasts', broadcasts, broadcastToRow, rowToBroadcast, setBroadcasts,
         (a, b) => new Date(b.createdAt) - new Date(a.createdAt));
@@ -591,11 +603,11 @@ export function AppProvider({ children }) {
       // Diletakkan setelah teachers/parents/children karena ketiganya adalah
       // target FK ("teacherId", "childId", "parentId") tabel-tabel di bawah.
       await mergeTable('kbtk_daily_reports', dailyReports, dailyReportToRow, rowToDailyReport,
-        setDailyReports, (a, b) => String(b.date).localeCompare(String(a.date)));
+        setDailyReports, (a, b) => String(b.date).localeCompare(String(a.date)), true);
       await mergeTable('kbtk_documentation', documentation, documentationToRow, rowToDocumentation,
-        setDocumentation, (a, b) => String(b.date).localeCompare(String(a.date)));
+        setDocumentation, (a, b) => String(b.date).localeCompare(String(a.date)), true);
       await mergeTable('kbtk_parent_responses', parentResponses, parentResponseToRow, rowToParentResponse,
-        setParentResponses, (a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+        setParentResponses, (a, b) => new Date(b.timestamp) - new Date(a.timestamp), true);
       // ─── Fase 3 — Langkah 4: sinkron penuh semua fitur ───
       await mergeTable('kbtk_running_texts', runningTexts, runningTextToRow, rowToRunningText,
         setRunningTexts, (a, b) => (a.priority || 0) - (b.priority || 0));
@@ -616,10 +628,10 @@ export function AppProvider({ children }) {
       await mergeTable('kbtk_chats', chats, chatToRow, rowToChat,
         setChats, (a, b) => new Date(b.lastTime || 0) - new Date(a.lastTime || 0));
       await mergeTable('kbtk_evaluations', evaluations, evaluationToRow, rowToEvaluation,
-        setEvaluations, (a, b) => String(b.date).localeCompare(String(a.date)));
-      await mergeTable('kbtk_semester_reports', semesterReports, semesterReportToRow, rowToSemesterReport, setSemesterReports);
+        setEvaluations, (a, b) => String(b.date).localeCompare(String(a.date)), true);
+      await mergeTable('kbtk_semester_reports', semesterReports, semesterReportToRow, rowToSemesterReport, setSemesterReports, null, true);
       await mergeTable('kbtk_attendances', attendances, attendanceToRow, rowToAttendance,
-        setAttendances, (a, b) => String(b.date).localeCompare(String(a.date)));
+        setAttendances, (a, b) => String(b.date).localeCompare(String(a.date)), true);
       await mergeTable('kbtk_annual_programs', annualPrograms, annualProgramToRow, rowToAnnualProgram,
         setAnnualPrograms, (a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
       await mergeTable('kbtk_curriculum_adaptations', curriculumAdaptations, adaptationToRow, rowToAdaptation,
@@ -638,7 +650,7 @@ export function AppProvider({ children }) {
         setRpphPlans, (a, b) => String(b.date || b.weekStart || '').localeCompare(String(a.date || a.weekStart || '')));
       // ─── MBOIS Modul 2–4 ───
       await mergeTable('kbtk_assessments', assessments, assessmentToRow, rowToAssessment,
-        setAssessments, (a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+        setAssessments, (a, b) => String(b.date || '').localeCompare(String(a.date || '')), true);
       await mergeTable('kbtk_pkg_rubric', pkgRubric, rubricToRow, rowToRubric, setPkgRubric);
       await mergeTable('kbtk_supervisions', supervisions, supervisionToRow, rowToSupervision,
         setSupervisions, (a, b) => String(b.date || '').localeCompare(String(a.date || '')));
@@ -2201,7 +2213,10 @@ export function AppProvider({ children }) {
   };
 
   // Tambah identitas anak → cabang otomatis dari kelas; otomatis tertaut ke orang tua
-  const addChildAccount = ({ name, nickname, birthDate, classId, parentId, hobby }) => {
+  const addChildAccount = ({
+    name, nickname, birthDate, classId, parentId, hobby,
+    nis, nisn, gender, bornPlace, address, motherName, fatherName, parentPhone
+  }) => {
     if (!name?.trim() || !classId || !parentId) {
       showToast('Nama, kelas, dan orang tua wajib dipilih.', 'error');
       return false;
@@ -2224,7 +2239,15 @@ export function AppProvider({ children }) {
       color: pickColor(),
       photo: CHILD_PHOTO,
       birthDate: birthDate || null,
-      hobby: hobby?.trim() || '-'
+      hobby: hobby?.trim() || '-',
+      nis: nis?.trim() || '',
+      nisn: nisn?.trim() || '',
+      gender: gender || '',
+      bornPlace: bornPlace?.trim() || '',
+      address: address?.trim() || '',
+      motherName: motherName?.trim() || '',
+      fatherName: fatherName?.trim() || '',
+      parentPhone: parentPhone?.trim() || '',
     };
     setChildrenList(prev => [...prev, newChild]);
     pushRow('kbtk_children', childToRow(newChild)); // Fase 3: sinkron ke Supabase
