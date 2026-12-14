@@ -1,0 +1,92 @@
+{
+  "generatedAt": "2026-10-15",
+  "docs": [
+    {
+      "id": "umum",
+      "title": "Panduan Umum (Login, Istilah & Catatan Penting)",
+      "short": "Panduan Umum",
+      "roles": [
+        "superadmin",
+        "principal",
+        "teacher",
+        "parent"
+      ],
+      "file": "umum.json",
+      "chunks": 7
+    },
+    {
+      "id": "guru",
+      "title": "Panduan Guru / Wali Kelas",
+      "short": "Panduan Guru",
+      "roles": [
+        "teacher"
+      ],
+      "file": "guru.json",
+      "chunks": 23
+    },
+    {
+      "id": "kepsek",
+      "title": "Panduan Kepala Sekolah",
+      "short": "Panduan Kepsek",
+      "roles": [
+        "principal"
+      ],
+      "file": "kepsek.json",
+      "chunks": 21
+    },
+    {
+      "id": "ortu",
+      "title": "Panduan Orang Tua / Wali",
+      "short": "Panduan Orang Tua",
+      "roles": [
+        "parent"
+      ],
+      "file": "ortu.json",
+      "chunks": 21
+    },
+    {
+      "id": "admin",
+      "title": "Panduan Admin Sekolah",
+      "short": "Panduan Admin",
+      "roles": [
+        "superadmin"
+      ],
+      "file": "admin.json",
+      "chunks": 14
+    },
+    {
+      "id": "demo",
+      "title": "Akun Demo & Skenario Uji Coba",
+      "short": "Akun Demo",
+      "roles": [
+        "superadmin",
+        "principal"
+      ],
+      "file": "demo.json",
+      "chunks": 8
+    },
+    {
+      "id": "status",
+      "title": "Status Fitur (apa yang bisa / belum bisa)",
+      "short": "Status Fitur",
+      "roles": [
+        "superadmin",
+        "principal",
+        "teacher",
+        "parent"
+      ],
+      "file": "status.json",
+      "chunks": 10
+    },
+    {
+      "id": "demo7",
+      "title": "Akun Demo & Tugas Uji untuk Admin/Tim",
+      "short": "Akun Demo Admin",
+      "roles": [
+        "superadmin"
+      ],
+      "file": "demo7.json",
+      "chunks": 11
+    }
+  ]
+}

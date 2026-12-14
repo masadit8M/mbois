@@ -1,0 +1,32 @@
+# Environment variables (JANGAN pernah commit!)
+.env
+.env.*
+.env.local
+.env.*.local
+
+# Media/scratch non-source
+*.mp4
+logo-check-*
+logo-scan.txt
+
+# Dependencies
+node_modules
+
+# Build output
+dist
+dist-ssr
+build
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor & OS
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+Thumbs.db
+
+# Local files
+*.local

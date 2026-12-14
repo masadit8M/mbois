@@ -1,0 +1,4 @@
+# MBOIS — aturan rewrite untuk hosting statis (Netlify / Cloudflare Pages)
+# Tanpa baris ini, membuka tautan langsung (mis. /parent/evaluations) akan 404
+# karena React Router menangani rute di sisi klien (SPA).
+/*    /index.html   200

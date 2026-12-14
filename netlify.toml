@@ -1,0 +1,26 @@
+# Netlify - konfigurasi MBOIS
+# Dipakai bila deploy lewat Git (GitHub/GitLab) atau Netlify CLI.
+
+[build]
+  command = "npm run build"     # Vite build → hasilnya di folder dist/
+  publish = "dist"              # folder yang di-serve Netlify
+
+[build.environment]
+  NODE_VERSION = "20"
+  # VITE_SUPABASE_URL dan VITE_SUPABASE_ANON_KEY TIDAK ditulis di sini.
+  # Isikan lewat Netlify UI: Site configuration → Environment variables → Add a variable.
+  # (Kalau kamu deploy dengan cara drag-and-drop folder dist, dua variabel ini
+  #  tidak perlu diisi karena nilainya sudah "dibekukan" saat build di komputer.)
+
+# Rute React Router (SPA): semua URL diarahkan ke index.html agar tidak 404
+# saat halaman di-refresh, mis. /parent/evaluations atau /principal/supervision.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"

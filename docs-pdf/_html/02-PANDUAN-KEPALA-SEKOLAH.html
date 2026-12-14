@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8" />
+<title>👨‍💼 PANDUAN KEPALA SEKOLAH — MBOIS</title>
+<style>
+  @page { size: A4; margin: 14mm 12mm 16mm 12mm; }
+  * { box-sizing: border-box; }
+  body { font-family: 'Segoe UI', 'Segoe UI Emoji', 'Noto Color Emoji', Arial, sans-serif;
+         font-size: 10.5pt; line-height: 1.55; color: #1e1b4b; margin: 0; }
+  .cover { border-bottom: 3px solid #7B2FBE; padding-bottom: 8px; margin-bottom: 14px; }
+  .cover .brand { font-size: 9pt; font-weight: 700; letter-spacing: .08em;
+                  text-transform: uppercase; color: #7B2FBE; }
+  .cover h1 { font-size: 17pt; margin: 4px 0 2px; }
+  .cover .meta { font-size: 8.5pt; color: #64748b; }
+  h1 { font-size: 15pt; margin: 18px 0 6px; color: #7B2FBE; }
+  h2 { font-size: 12.5pt; margin: 16px 0 6px; color: #1e1b4b;
+       border-left: 4px solid #EE43A6; padding-left: 8px; }
+  h3 { font-size: 11pt; margin: 13px 0 4px; color: #1e1b4b; }
+  h4, h5, h6 { font-size: 10.5pt; margin: 10px 0 4px; }
+  h1, h2, h3, h4 { page-break-after: avoid; }
+  p { margin: 5px 0; }
+  ul, ol { margin: 5px 0 5px 18px; padding: 0; }
+  li { margin: 2px 0; }
+  hr { border: 0; border-top: 1px solid #e2e0ed; margin: 12px 0; }
+  blockquote { margin: 8px 0; padding: 7px 10px; background: #faf5ff;
+               border-left: 4px solid #a855f7; border-radius: 6px; }
+  code { background: #f1f0f9; padding: 1px 4px; border-radius: 4px;
+         font-family: Consolas, 'Courier New', monospace; font-size: 9pt; }
+  pre.code { background: #f8f7fc; border: 1px solid #e2e0ed; border-radius: 6px;
+             padding: 8px 10px; white-space: pre-wrap; word-break: break-word; }
+  pre.code code { background: none; padding: 0; font-size: 9pt; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 9pt;
+          page-break-inside: auto; }
+  th, td { border: 1px solid #d8d5e6; padding: 4px 6px; vertical-align: top;
+           word-break: break-word; }
+  th { background: #ede9f8; font-weight: 700; }
+  tr { page-break-inside: avoid; }
+  thead { display: table-header-group; }
+  a { color: #7B2FBE; text-decoration: none; }
+</style></head>
+<body>
+  <div class="cover">
+    <div class="brand">MBOIS - Manajemen Belajar &amp; Operasional Interaktif Sekolah</div>
+    <h1>👨‍💼 PANDUAN KEPALA SEKOLAH — MBOIS</h1>
+    <div class="meta">Berkas sumber: tutorial/02-PANDUAN-KEPALA-SEKOLAH.md &middot; Dicetak: 11 Oktober 2026</div>
+  </div>
+  <h1>👨‍💼 PANDUAN KEPALA SEKOLAH — MBOIS</h1>
+<blockquote>Semua langkah memakai akun <strong>Kepala Sekolah</strong>. Dashboard: <code>http://localhost:5173/principal/dashboard</code><br />Lihat juga: <code>00-INDEX.md</code> (login, istilah, catatan umum) dan <code>06-STATUS-FITUR.md</code> (audit tambah/edit/hapus).<br /><br />🆕 <strong>Pembaruan:</strong> kartu baru <strong>“Prota &amp; Adaptasi Kurikulum Terkirim”</strong> di dashboard memuat<br />semua dokumen yang sudah dibagikan + tombol <strong>🗑️ Hapus Prota / Hapus Adaptasi</strong>.<br />Admin juga kini dapat mengelola <strong>Jadwal Harian</strong> &amp; <strong>Menu Snack</strong> dari tab admin<br />(menggantikan data statis). Jalankan <code>supabase_patch_blok14_kelola_konten.sql</code> sekali agar<br />penghapusan tersebut tersinkron ke cloud.</blockquote>
+<h2>Daftar isi</h2>
+<table><thead><tr><th style="text-align:left">Kode</th><th style="text-align:left">Fitur</th><th style="text-align:left">Halaman</th></tr></thead><tbody><tr><td style="text-align:left">A</td><td style="text-align:left">Dashboard &amp; <strong>Menu MBOIS</strong></td><td style="text-align:left"><code>/principal/dashboard</code></td></tr><tr><td style="text-align:left">B</td><td style="text-align:left">Bagikan <strong>Prota</strong> (Program Tahunan)</td><td style="text-align:left">modal dashboard</td></tr><tr><td style="text-align:left">C</td><td style="text-align:left">Bagikan <strong>Rencana Adaptasi Kurikulum</strong></td><td style="text-align:left">modal dashboard</td></tr><tr><td style="text-align:left">D</td><td style="text-align:left"><strong>Pipeline / Checklist Tugas Guru</strong></td><td style="text-align:left">dashboard</td></tr><tr><td style="text-align:left">E</td><td style="text-align:left"><strong>Pemantauan Pekerjaan Guru 7 Hari</strong></td><td style="text-align:left">dashboard</td></tr><tr><td style="text-align:left">F</td><td style="text-align:left"><strong>Ketepatan Jadwal Hari Ini</strong> per kelas</td><td style="text-align:left">dashboard</td></tr><tr><td style="text-align:left">G</td><td style="text-align:left"><strong>Update Pencapaian Akademik</strong> per kelas (+ input/edit evaluasi)</td><td style="text-align:left">dashboard</td></tr><tr><td style="text-align:left">H</td><td style="text-align:left"><strong>Monitoring, Supervisi &amp; PKG</strong> (KPI guru, rubrik, kehadiran)</td><td style="text-align:left"><code>/principal/supervision</code></td></tr><tr><td style="text-align:left">I</td><td style="text-align:left"><strong>Ekspor Administrasi, Inventaris &amp; BOP</strong></td><td style="text-align:left"><code>/export-center</code></td></tr><tr><td style="text-align:left">J</td><td style="text-align:left">Chat · Galeri · Direktori Guru</td><td style="text-align:left"><code>/messages</code>, <code>/gallery</code>, <code>/teachers</code></td></tr></tbody></table>
+<hr />
+<h2>A. Dashboard &amp; Menu MBOIS</h2>
+<p><strong>Langkah</strong></p>
+<ol>
+<li>Login sebagai Kepala Sekolah → masuk <code>/principal/dashboard</code>.</li>
+<li>Bagian atas: kartu statistik cabang (jumlah guru, siswa, kelas, dst.) dan tombol <strong>📤 Bagikan Prota</strong>.</li>
+<li>Kartu <strong>🧩 Menu MBOIS</strong> berisi 4 pintasan:</li>
+</ol>
+<table><thead><tr><th style="text-align:left">Tombol</th><th style="text-align:left">Menuju</th><th style="text-align:left">Kegunaan</th></tr></thead><tbody><tr><td style="text-align:left">📊 <strong>Supervisi, PKG &amp; KPI Guru</strong></td><td style="text-align:left"><code>/principal/supervision</code></td><td style="text-align:left">KPI kelengkapan administrasi guru, rubrik supervisi/PKG, kehadiran &amp; jam kerja</td></tr><tr><td style="text-align:left">📤 <strong>Ekspor, Inventaris &amp; BOP</strong></td><td style="text-align:left"><code>/export-center</code></td><td style="text-align:left">Unduh CSV (Dapodik), inventaris sekolah, catatan BOP/LPJ</td></tr><tr><td style="text-align:left">🗂️ <strong>Bank CP/TP &amp; RPPH</strong></td><td style="text-align:left"><code>/teacher/planning</code></td><td style="text-align:left">Membaca/menyusun CP–TP dan RPPH (bisa ikut mengisi)</td></tr><tr><td style="text-align:left">🕒 <strong>Jurnal &amp; Jam Kerja Guru</strong></td><td style="text-align:left"><code>/teacher/journal</code></td><td style="text-align:left">Melihat/mengisi jurnal mengajar (jam kerja guru)</td></tr></tbody></table>
+<ol>
+<li>Di bawahnya berurutan: <strong>Checklist / Pipeline Tugas Guru</strong>, <strong>Pemantauan Pekerjaan Guru — 7 Hari Terakhir</strong>, <strong>Ketepatan Jadwal Hari Ini</strong>, <strong>Update Pencapaian Akademik per Kelas</strong>.</li>
+</ol>
+<blockquote>💡 Semua data di dashboard <strong>terpisah per cabang</strong>. Tombol pemilih cabang berada di navbar untuk akun yang punya akses lebih dari satu cabang.</blockquote>
+<hr />
+<h2>B. Bagikan Program Tahunan (Prota)</h2>
+<p><strong>Langkah</strong></p>
+<ol>
+<li>Dashboard → tombol <strong>📤 Bagikan Prota</strong>.</li>
+<li>Isi form → tombol <strong>Bagikan</strong> (berubah <em>“Mengunggah…”</em> bila ada lampiran).</li>
+<li>Prota langsung muncul di dashboard <strong>setiap guru</strong> pada kartu <strong>🎓 Program &amp; Arahan Kepala Sekolah</strong>, dengan tombol <strong>📎</strong> untuk membuka lampiran.</li>
+<li>Tombol <strong>Batal</strong> menutup form tanpa menyimpan.</li>
+</ol>
+<table><thead><tr><th style="text-align:left">Isian</th><th style="text-align:left">Wajib</th><th style="text-align:left">Fungsi &amp; keterangan</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Judul Prota</strong></td><td style="text-align:left">✅</td><td style="text-align:left">Nama program, mis. “Program Tahunan (Prota) TA 2026/2027”.</td></tr><tr><td style="text-align:left"><strong>Tahun Ajaran</strong></td><td style="text-align:left">–</td><td style="text-align:left">Penanda tahun ajaran, mis. <code>TA 2026/2027</code>.</td></tr><tr><td style="text-align:left"><strong>Deskripsi / Ringkasan</strong></td><td style="text-align:left">–</td><td style="text-align:left">Tema bulanan, kalender pendidikan, jadwal kegiatan, dll.</td></tr><tr><td style="text-align:left"><strong>Lampiran File (PDF/DOC/Gambar)</strong></td><td style="text-align:left">–</td><td style="text-align:left">Opsional. Diunggah ke cloud; bila gagal terunggah, Prota <strong>tetap dibagikan tanpa lampiran</strong> (muncul pesan peringatan).</td></tr><tr><td style="text-align:left"><strong>Target Guru</strong></td><td style="text-align:left">–</td><td style="text-align:left">Pilih chip nama guru; <strong>kosongkan = dibagikan ke SEMUA guru cabang</strong>. Baris bantuan menampilkan “n guru terpilih” atau “Dibagikan ke SEMUA guru cabang.”</td></tr></tbody></table>
+<blockquote>ℹ️ Setelah dibagikan, Prota <strong>tidak dapat diedit/dihapus</strong> dari UI — bagikan Prota baru sebagai revisi (mis. beri judul “Revisi 1 …”).</blockquote>
+<hr />
+<h2>C. Bagikan Rencana Adaptasi Kurikulum</h2>
+<p><strong>Langkah</strong></p>
+<ol>
+<li>Pada dashboard → tombol <strong>🔄 Bagikan Adaptasi</strong> (judul form: “🔄 Bagikan Rencana Adaptasi Kurikulum”).</li>
+<li>Isi form → <strong>Bagikan</strong> → rencana tampil di dashboard setiap guru terpilih.</li>
+</ol>
+<table><thead><tr><th style="text-align:left">Isian</th><th style="text-align:left">Wajib</th><th style="text-align:left">Fungsi &amp; keterangan</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Judul Rencana</strong></td><td style="text-align:left">✅</td><td style="text-align:left">Nama rencana adaptasi. Contoh pada form: <em>“Adaptasi sentra sains tema 'Air' ke outdoor”</em>.</td></tr><tr><td style="text-align:left"><strong>Rincian / Instruksi</strong></td><td style="text-align:left">–</td><td style="text-align:left">Penjelasan perubahan kurikulum, alokasi waktu, dan tindak lanjut yang diharapkan dari guru.</td></tr><tr><td style="text-align:left"><strong>Target Guru</strong></td><td style="text-align:left">–</td><td style="text-align:left">Pilih chip nama guru; <strong>kosongkan = SEMUA guru cabang</strong>.</td></tr><tr><td style="text-align:left">Tombol <strong>Batal</strong> / <strong>Bagikan</strong></td><td style="text-align:left">–</td><td style="text-align:left">Batal menutup form; Bagikan mengirim ke guru.</td></tr></tbody></table>
+<blockquote>ℹ️ Sama seperti Prota: hanya bisa ditambah, belum ada tombol hapus di UI.</blockquote>
+<hr />
+<h2>D. Pipeline / Checklist Tugas Guru</h2>
+<p>Papan tugas untuk mengarahkan pekerjaan guru dan memantau penyelesaiannya. Tugas yang dibuat di sini <strong>otomatis muncul di dashboard guru</strong> (kartu <em>Tugas &amp; Checklist dari Kepala Sekolah</em>).</p>
+<h3>D.1 Membuat tugas</h3>
+<p><strong>Langkah:</strong> tekan <strong>+ Tugas</strong> → isi form → <strong>➕ Tambah ke Pipeline</strong>.</p>
+<table><thead><tr><th style="text-align:left">Isian</th><th style="text-align:left">Wajib</th><th style="text-align:left">Fungsi &amp; keterangan</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Judul Tugas</strong></td><td style="text-align:left">✅</td><td style="text-align:left">Nama tugas singkat. Contoh pada form: <em>“Susun kisi-kisi PTS 1”</em>.</td></tr><tr><td style="text-align:left"><strong>Kategori</strong></td><td style="text-align:left">–</td><td style="text-align:left">Pilih salah satu: <strong>Pembelajaran · Penilaian · Dokumentasi · Administrasi · Kegiatan</strong> (tampil sebagai label ungu pada kartu tugas).</td></tr><tr><td style="text-align:left"><strong>Detail / Deskripsi</strong></td><td style="text-align:left">–</td><td style="text-align:left">Rincian hasil yang diharapkan.</td></tr><tr><td style="text-align:left"><strong>Tenggat Waktu</strong></td><td style="text-align:left">–</td><td style="text-align:left">Bila lewat tenggat dan status belum <em>Selesai</em>, tanggal berubah <strong>merah</strong>.</td></tr><tr><td style="text-align:left"><strong>Penanggung Jawab</strong></td><td style="text-align:left">–</td><td style="text-align:left">Pilih satu guru → tugas individual; pilih <strong>“— Semua guru cabang —”</strong> → tugas kolektif. Baris bantuan menegaskan pilihannya.</td></tr></tbody></table>
+<h3>D.2 Mengubah status &amp; menghapus</h3>
+<ul>
+<li>Setiap kartu punya tiga tombol status: <strong>⏳ Belum</strong> · <strong>🔧 Proses</strong> · <strong>✅ Selesai</strong>. Klik salah satu untuk mengganti (guru juga dapat mengubah dari sisi mereka).</li>
+<li>Ikon 🗑️ pada kartu = <strong>hapus tugas</strong>.</li>
+<li>Ringkasan di atas daftar: “n tugas — n selesai · n proses · n belum dikerjakan”.</li>
+</ul>
+<hr />
+<h2>E. Pemantauan Pekerjaan Guru — 7 Hari Terakhir</h2>
+<p>Tabel ringkas aktivitas tiap guru dalam sepekan (data diambil otomatis dari input guru).</p>
+<table><thead><tr><th style="text-align:left">Kolom</th><th style="text-align:left">Arti</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Guru + kelas yang diampu</strong></td><td style="text-align:left">Nama wali kelas &amp; kelas yang diampu.</td></tr><tr><td style="text-align:left"><strong>KBM (7 hari)</strong></td><td style="text-align:left">Jumlah postingan KBM guru tersebut sepekan.</td></tr><tr><td style="text-align:left"><strong>Laporan (7 hari)</strong></td><td style="text-align:left">Jumlah laporan harian anak yang dikirim.</td></tr><tr><td style="text-align:left"><strong>Presensi hari ini</strong></td><td style="text-align:left"><code>x/y</code> = jumlah anak kelasnya yang sudah dipresensi hari ini dibanding total anak.</td></tr><tr><td style="text-align:left"><strong>Evaluasi (7 hari)</strong></td><td style="text-align:left">Jumlah evaluasi yang dibuat guru sepekan.</td></tr><tr><td style="text-align:left"><strong>Tugas (selesai/total)</strong></td><td style="text-align:left">Progres tugas dari Pipeline (bagian D).</td></tr></tbody></table>
+<p><strong>Cara pakai:</strong> guru dengan angka 0 → buka menu <strong>Pesan</strong> untuk mengingatkan, atau tambahkan tugas baru dari Pipeline (bagian D). Angka <strong>👤 Presensi x/y</strong> yang belum penuh berarti wali kelas belum mempresensi hari ini.</p>
+<hr />
+<h2>F. Ketepatan Jadwal Hari Ini (per kelas)</h2>
+<p>Kartu <strong>🗓️ Ketepatan Jadwal Hari Ini</strong> menampilkan, per kelas:</p>
+<table><thead><tr><th style="text-align:left">Indikator</th><th style="text-align:left">Arti warna</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Presensi x/y</strong></td><td style="text-align:left">🟢 hijau = semua anak sudah dipresensi hari ini · 🟡 kuning = sebagian · 🔴 merah = belum ada</td></tr><tr><td style="text-align:left"><strong>Laporan x/y</strong></td><td style="text-align:left">🟢 ada laporan harian hari ini · 🔴 belum ada sama sekali</td></tr><tr><td style="text-align:left">Tombol <strong>✅ Tandai Hadir</strong></td><td style="text-align:left">Muncul bila presensi belum lengkap. Sekali tekan → <strong>semua anak kelas itu yang belum dipresensi ditandai “Hadir” atas nama Kepala Sekolah</strong>. Bila sudah lengkap muncul pesan “Semua anak kelas ini sudah dipresensi.”</td></tr></tbody></table>
+<blockquote>💡 Alat penyelamat saat wali kelas berhalangan: presensi kelas tetap tercatat.</blockquote>
+<hr />
+<h2>G. Update Pencapaian Akademik per Kelas (+ Input/Edit Evaluasi)</h2>
+<p>Setiap kelas menampilkan <strong>jumlah evaluasi</strong>, <strong>capaian %</strong> (skor domain BB=1 … BSB=4 yang dikonversi 0–100%) dan bilah warna (≥75% hijau · ≥50% kuning · &lt;50% merah).</p>
+<p><strong>Langkah input/edit</strong></p>
+<ol>
+<li>Tekan <strong>✏️ Input / Edit</strong> pada kelas tujuan.</li>
+<li>Form <strong>“📝 Evaluasi — &lt;nama kelas&gt;”</strong> terbuka.</li>
+<li>Pilih <strong>Ananda</strong> — bila anak sudah punya evaluasi di tanggal yang sama, isinya <strong>dimuat otomatis untuk dikoreksi</strong> (jadi tombol ini juga berfungsi sebagai <em>edit</em>).</li>
+<li>Tentukan tanggal, skor 5 domain, catatan, rekomendasi → <strong>Simpan Evaluasi</strong>.</li>
+</ol>
+<table><thead><tr><th style="text-align:left">Isian</th><th style="text-align:left">Wajib</th><th style="text-align:left">Fungsi &amp; keterangan</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Ananda</strong></td><td style="text-align:left">✅</td><td style="text-align:left">Hanya berisi anak pada kelas yang dipilih.</td></tr><tr><td style="text-align:left"><strong>Tanggal Evaluasi</strong></td><td style="text-align:left">–</td><td style="text-align:left">Menyimpan pada tanggal yang sama = mengoreksi data lama (tidak menumpuk).</td></tr><tr><td style="text-align:left"><strong>Agama &amp; Moral · Jati Diri · Literasi &amp; STEAM · Fisik Motorik · Sosial &amp; Emosional</strong></td><td style="text-align:left">–</td><td style="text-align:left">Lima domain; masing-masing dipilih <strong>BB / MB / BSH / BSB</strong> (bawaan BSH).</td></tr><tr><td style="text-align:left"><strong>Catatan Observasi</strong></td><td style="text-align:left">–</td><td style="text-align:left">Uraian hasil pengamatan Kepala Sekolah.</td></tr><tr><td style="text-align:left"><strong>Rekomendasi Tindak Lanjut</strong></td><td style="text-align:left">–</td><td style="text-align:left">Saran untuk guru / orang tua.</td></tr><tr><td style="text-align:left">Tombol <strong>Batal</strong> / <strong>Simpan Evaluasi</strong></td><td style="text-align:left">–</td><td style="text-align:left">Tersimpan bertanda jenis <strong>“Evaluasi Kepala Sekolah”</strong> dan langsung tampil di halaman rapor orang tua.</td></tr></tbody></table>
+<blockquote>ℹ️ Bila tertulis “Belum ada evaluasi tercatat untuk kelas ini” → guru kelas belum menginput; Anda dapat menaikkan capaian kelas lewat form ini.</blockquote>
+<hr />
+<h2>H. Monitoring, Supervisi &amp; PKG (<code>/principal/supervision</code>)</h2>
+<p>Halaman berjudul <strong>“📊 Monitoring, Supervisi &amp; PKG”</strong> dengan 4 tab:</p>
+<table><thead><tr><th style="text-align:left">Tab</th><th style="text-align:left">Isi</th></tr></thead><tbody><tr><td style="text-align:left"><strong>KPI Guru</strong></td><td style="text-align:left">Kelengkapan administrasi tiap guru (5 indikator) + tombol <strong>Ingatkan</strong></td></tr><tr><td style="text-align:left"><strong>Supervisi &amp; PKG</strong></td><td style="text-align:left">Form penilaian observasi kelas / PKG tahunan + riwayat &amp; cetak</td></tr><tr><td style="text-align:left"><strong>Rubrik (n)</strong></td><td style="text-align:left">Daftar indikator penilaian kinerja guru — <strong>bisa ditambah/dihapus</strong></td></tr><tr><td style="text-align:left"><strong>Kehadiran &amp; Jam Kerja</strong></td><td style="text-align:left">Rekap jam kerja bulanan + penetapan status kehadiran guru</td></tr></tbody></table>
+<h3>H.1 Tab <strong>KPI Guru</strong></h3>
+<p>Header menampilkan <strong>rata-rata sekolah</strong> dan badge <strong>“Minggu mulai &lt;tanggal&gt;”</strong>, plus tombol <strong>🖨️ Cetak KPI</strong> (tabel semua guru). Lima indikator yang dinilai:</p>
+<table><thead><tr><th style="text-align:left">Indikator</th><th style="text-align:left">Dianggap lengkap bila</th></tr></thead><tbody><tr><td style="text-align:left"><strong>RPPH minggu ini</strong></td><td style="text-align:left">Ada minimal 1 RPPH guru pada minggu berjalan (detail menyebut berapa yang sudah FINAL)</td></tr><tr><td style="text-align:left"><strong>Asesmen minggu ini</strong></td><td style="text-align:left">Minimal <strong>5 bukti asesmen</strong> per minggu (detail: hari ini berapa)</td></tr><tr><td style="text-align:left"><strong>Jurnal mengajar</strong></td><td style="text-align:left">Ada minimal 1 sesi jurnal pada minggu berjalan</td></tr><tr><td style="text-align:left"><strong>Presensi harian</strong></td><td style="text-align:left">Guru sudah presensi masuk hari ini</td></tr><tr><td style="text-align:left"><strong>Sudah disupervisi/PKG</strong></td><td style="text-align:left">Guru sudah punya catatan supervisi (rata-rata skor PKG tampil bila ada)</td></tr></tbody></table>
+<p>Setiap kartu guru: <strong>persentase kelengkapan</strong>, bilah warna (≥80% hijau · ≥50% kuning · &lt;50% merah), chip ✓/✗ per indikator, dan tombol:</p>
+<ul>
+<li><strong>🔔 Ingatkan (n)</strong> → otomatis membuat <strong>tugas di Pipeline guru</strong> untuk indikator yang belum lengkap (tanpa menagih manual), muncul notifikasi.</li>
+<li><strong>📊 Supervisi / PKG</strong> → membuka tab supervisi dengan guru tersebut sudah terpilih.</li>
+</ul>
+<h3>H.2 Tab <strong>Supervisi &amp; PKG</strong></h3>
+<p><strong>Langkah</strong></p>
+<ol>
+<li>Pilih <strong>Guru yang disupervisi</strong> (opsi “— pilih guru —”).</li>
+<li>(Opsional) pilih <strong>Kelas diamati</strong> (“— tidak spesifik —” bila umum) dan ubah <strong>Tanggal</strong>.</li>
+<li>Pilih <strong>Jenis</strong>: <strong>🔍 Observasi Kelas</strong> atau <strong>📋 PKG Tahunan</strong>.</li>
+<li>Beri <strong>skor 1–4</strong> pada setiap indikator rubrik (dikelompokkan per kompetensi).</li>
+<li>Tulis <strong>Catatan / Rekomendasi Supervisor</strong>.</li>
+<li>Tekan <strong>✅ Simpan Hasil Supervisi</strong> → masuk ke daftar <strong>Riwayat Supervisi &amp; PKG (n)</strong>.</li>
+<li>Pada riwayat, tekan <strong>🖨️ Cetak</strong> untuk mencetak instrumen PKG (siap untuk visitasi asesor/BAN-PAUD).</li>
+</ol>
+<table><thead><tr><th style="text-align:left">Isian</th><th style="text-align:left">Wajib</th><th style="text-align:left">Fungsi &amp; keterangan</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Guru yang disupervisi</strong></td><td style="text-align:left">✅</td><td style="text-align:left">Guru yang dinilai.</td></tr><tr><td style="text-align:left"><strong>Kelas diamati</strong></td><td style="text-align:left">–</td><td style="text-align:left">Kelas saat observasi; boleh tidak spesifik.</td></tr><tr><td style="text-align:left"><strong>Tanggal</strong></td><td style="text-align:left">–</td><td style="text-align:left">Tanggal pelaksanaan (bawaan hari ini).</td></tr><tr><td style="text-align:left"><strong>Jenis</strong></td><td style="text-align:left">✅</td><td style="text-align:left"><strong>Observasi Kelas</strong> (penilaian proses mengajar) atau <strong>PKG Tahunan</strong> (penilaian kinerja setahun).</td></tr><tr><td style="text-align:left"><strong>Skor per indikator (1–4)</strong></td><td style="text-align:left">–</td><td style="text-align:left"><strong>1 = Perlu Bimbingan · 2 = Cukup · 3 = Baik · 4 = Sangat Baik</strong>.</td></tr><tr><td style="text-align:left"><strong>Catatan / Rekomendasi Supervisor</strong></td><td style="text-align:left">–</td><td style="text-align:left">Kekuatan pembelajaran, saran perbaikan, tindak lanjut.</td></tr><tr><td style="text-align:left">Tombol <strong>Simpan Hasil Supervisi</strong></td><td style="text-align:left">–</td><td style="text-align:left">Menyimpan hasil + nama supervisor &amp; tanggal. Ikon 🗑️ pada riwayat = hapus.</td></tr></tbody></table>
+<h3>H.3 Tab <strong>Rubrik</strong></h3>
+<p>Menyesuaikan indikator agar cocok dengan instrumen resmi sekolah/Dinas (mis. instrumen akreditasi BAN-PAUD).</p>
+<ol>
+<li>Pilih <strong>kategori</strong>: Pedagogik · Profesional · Sosial · Kepribadian · Manajerial.</li>
+<li>Tulis <strong>rumusan indikator penilaian kinerja guru</strong> → <strong>➕ Tambah</strong>.</li>
+<li>Ikon 🗑️ menghapus indikator. Jumlah indikator tampil pada nama tab <strong>Rubrik (n)</strong> (bawaan sistem: <strong>16 indikator</strong>).</li>
+</ol>
+<h3>H.4 Tab <strong>Kehadiran &amp; Jam Kerja</strong></h3>
+<ol>
+<li>Pilih <strong>bulan</strong> → rekap dihitung ulang.</li>
+<li>Setiap guru menampilkan <strong>total jam</strong> dan <strong>jumlah hari</strong> ada presensi pada bulan itu.</li>
+<li>Chip status hari ini: “Hadir • masuk 07:10 • pulang 13:00” atau “belum ada presensi hari ini”.</li>
+<li>Tombol status <strong>Hadir · Sakit · Izin · Dinas Luar</strong> → menetapkan/menimpa status kehadiran guru hari ini (guru tetap presensi sendiri dari menu Jurnal).</li>
+<li>Baris chip kecil di bawah = riwayat 8 presensi terakhir (tanggal, jam masuk–pulang, jumlah jam).</li>
+</ol>
+<blockquote>💡 Guru melakukan presensi <strong>MASUK/PULANG</strong> dari halaman mereka (<code>/teacher/journal</code>). Rekap jam kerja di sini mendukung pencairan tunjangan &amp; pelaporan ke Dinas.</blockquote>
+<hr />
+<h2>I. Ekspor Administrasi, Inventaris &amp; BOP (<code>/export-center</code>)</h2>
+<p>Halaman berjudul <strong>“📤 Ekspor Administrasi, Inventaris &amp; BOP”</strong> dengan <strong>3 tab</strong>.</p>
+<h3>I.1 Tab <strong>Ekspor Data</strong></h3>
+<p>Menampilkan <strong>“Pusat Ekspor Administrasi — 9 jenis data”</strong>.</p>
+<p><strong>Langkah</strong></p>
+<ol>
+<li>Bagian <strong>“1) Pilih jenis data”</strong> → klik kartu dataset (yang aktif ditandai).</li>
+<li>Bagian <strong>“2) Pratinjau &amp; unduh — &lt;nama dataset&gt; (n baris)”</strong> menampilkan <strong>8 baris pertama</strong> sebagai pratinjau.</li>
+<li>Tekan <strong>⬇️ Unduh CSV</strong> untuk dataset aktif, atau <strong>⬇️ Unduh Semua</strong> untuk mengunduh seluruh dataset sekaligus (masing-masing satu file CSV, siap dibuka di Excel).</li>
+<li>Bila tidak ada data, muncul pesan <em>“Tidak ada data untuk diekspor.”</em></li>
+</ol>
+<p><strong>Daftar dataset &amp; kolomnya</strong></p>
+<table><thead><tr><th style="text-align:left">Dataset</th><th style="text-align:left">Kolom yang diekspor</th></tr></thead><tbody><tr><td style="text-align:left">👶 <strong>Data Siswa (Dapodik)</strong></td><td style="text-align:left">Nama, Panggilan, Kelas, Jenjang, Tanggal Lahir, Usia, Hobi, Nama Orang Tua, No. HP Ortu, Wali Kelas</td></tr><tr><td style="text-align:left">👩‍🏫 <strong>Data Guru &amp; Staf</strong></td><td style="text-align:left">Nama, Jabatan, No. HP, Pendidikan, Wali Kelas</td></tr><tr><td style="text-align:left">🗓️ <strong>Absensi Siswa</strong></td><td style="text-align:left">Tanggal, Nama Anak, Kelas, Status, Catatan</td></tr><tr><td style="text-align:left">⏱️ <strong>Rekap Jam Mengajar</strong></td><td style="text-align:left">Tanggal, Guru, Kelas, Mulai, Selesai, Durasi (jam), Materi, Kegiatan, Anak Hadir</td></tr><tr><td style="text-align:left">🕒 <strong>Presensi Guru (Jam Kerja)</strong></td><td style="text-align:left">Tanggal, Guru, Masuk, Pulang, Durasi (jam), Status, Catatan</td></tr><tr><td style="text-align:left">📝 <strong>Asesmen Harian (4 jenis)</strong></td><td style="text-align:left">Tanggal, Nama Anak, Kelas, Jenis Asesmen, Narasi/Catatan, Indikator &amp; Skor, Jumlah Foto, Guru</td></tr><tr><td style="text-align:left">🗂️ <strong>RPPH / Modul Ajar</strong></td><td style="text-align:left">Tanggal, Minggu, Jenis, Kelas, Tema, Sub-tema, Jumlah TP, Tema P5, Status, Guru</td></tr><tr><td style="text-align:left">📦 <strong>Inventaris Sekolah</strong></td><td style="text-align:left">Nama Barang, Kategori, Jumlah, Satuan, Kondisi, Tahun, Sumber, Harga Satuan, Total Nilai, Keterangan</td></tr><tr><td style="text-align:left">💰 <strong>Penggunaan Dana BOP (LPJ)</strong></td><td style="text-align:left">Tanggal, Bulan, Kategori, Uraian, Jumlah (Rp)</td></tr></tbody></table>
+<blockquote>💡 Sesuai kebutuhan Dapodik &amp; LPJ BOP: unduh CSV → buka di Excel → salin-tempel ke aplikasi resmi.</blockquote>
+<h3>I.2 Tab <strong>Inventaris (n)</strong></h3>
+<p>Header: <strong>total nilai inventaris (Rp)</strong> + tombol <strong>🖨️ Cetak</strong> + <strong>⬇️ CSV</strong>.</p>
+<p><strong>Langkah menambah item</strong></p>
+<ol>
+<li>Isi form <strong>Daftar Inventaris</strong> → tekan <strong>➕ Simpan Item</strong>.</li>
+</ol>
+<table><thead><tr><th style="text-align:left">Isian</th><th style="text-align:left">Wajib</th><th style="text-align:left">Fungsi &amp; keterangan</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Nama Barang</strong></td><td style="text-align:left">✅</td><td style="text-align:left">Contoh pada form: <em>“Rak buku rendah”</em>.</td></tr><tr><td style="text-align:left"><strong>Kategori</strong></td><td style="text-align:left">–</td><td style="text-align:left">Mebel · APE · Elektronik · Outbound · Kebun · Kebersihan · Lainnya</td></tr><tr><td style="text-align:left"><strong>Jumlah</strong></td><td style="text-align:left">–</td><td style="text-align:left">Banyaknya unit (angka).</td></tr><tr><td style="text-align:left"><strong>Satuan</strong></td><td style="text-align:left">–</td><td style="text-align:left">Mis. unit, buah, set, paket.</td></tr><tr><td style="text-align:left"><strong>Kondisi</strong></td><td style="text-align:left">–</td><td style="text-align:left">Baik · Rusak Ringan · Rusak Berat</td></tr><tr><td style="text-align:left"><strong>Tahun</strong></td><td style="text-align:left">–</td><td style="text-align:left">Tahun perolehan.</td></tr><tr><td style="text-align:left"><strong>Sumber Perolehan</strong></td><td style="text-align:left">–</td><td style="text-align:left">BOP · Bantuan · Swadaya · Hibah</td></tr><tr><td style="text-align:left"><strong>Harga Satuan (Rp)</strong></td><td style="text-align:left">–</td><td style="text-align:left">Contoh: 150000 → <strong>Total Nilai dihitung otomatis</strong> (harga × jumlah).</td></tr><tr><td style="text-align:left"><strong>Keterangan</strong></td><td style="text-align:left">–</td><td style="text-align:left">Lokasi penyimpanan / catatan lain.</td></tr></tbody></table>
+<p><strong>Mengubah &amp; menghapus:</strong> pada kartu item, tombol <strong>Baik / Rusak Ringan / Rusak Berat</strong> langsung mengubah kondisi, dan ikon 🗑️ menghapus item.</p>
+<h3>I.3 Tab <strong>BOP (n)</strong></h3>
+<p>Header: <strong>total penggunaan</strong> + tombol <strong>⬇️ CSV (LPJ)</strong> + grafik <strong>Rekap per kategori</strong>.</p>
+<p><strong>Langkah mencatat</strong></p>
+<ol>
+<li>Isi form <strong>➕ Catat Penggunaan BOP</strong> → <strong>➕ Simpan Catatan BOP</strong>.</li>
+</ol>
+<table><thead><tr><th style="text-align:left">Isian</th><th style="text-align:left">Wajib</th><th style="text-align:left">Fungsi &amp; keterangan</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Tanggal</strong></td><td style="text-align:left">–</td><td style="text-align:left">Tanggal transaksi (bulan ikut tercatat otomatis).</td></tr><tr><td style="text-align:left"><strong>Kategori</strong></td><td style="text-align:left">–</td><td style="text-align:left">APE &amp; Loose Parts · Konsumsi · Kegiatan · ATK &amp; Administrasi · Kebersihan · Perawatan · Lainnya</td></tr><tr><td style="text-align:left"><strong>Uraian</strong></td><td style="text-align:left">✅</td><td style="text-align:left">Contoh pada form: <em>“Pembelian bahan loose parts kearifan lokal”</em>.</td></tr><tr><td style="text-align:left"><strong>Jumlah (Rp)</strong></td><td style="text-align:left">✅</td><td style="text-align:left">Contoh: 1500000.</td></tr></tbody></table>
+<ol>
+<li>Riwayat <strong>Penggunaan BOP</strong> tampil di bawah: chip kategori, tanggal, uraian, nominal, dan ikon 🗑️ untuk menghapus.</li>
+</ol>
+<hr />
+<h2>J. Chat · Galeri · Direktori Guru</h2>
+<table><thead><tr><th style="text-align:left">Menu</th><th style="text-align:left">Fungsi untuk Kepala Sekolah</th></tr></thead><tbody><tr><td style="text-align:left"><strong>💬 Pesan / Chat</strong> (<code>/messages</code>)</td><td style="text-align:left">Percakapan dengan orang tua (tampil sebagai “&lt;nama ortu&gt; (&lt;nama anak&gt;)”) dan guru. Ada kotak <strong>🔍 Cari percakapan nama guru/orang tua…</strong></td></tr><tr><td style="text-align:left"><strong>🖼️ Galeri</strong> (<code>/gallery</code>)</td><td style="text-align:left">Galeri cloud sekolah; dapat mengunggah foto (judul + kategori + foto) dan melihat respon/komentar orang tua</td></tr><tr><td style="text-align:left"><strong>👩‍🏫 Direktori Guru</strong> (<code>/teachers</code>)</td><td style="text-align:left">Profil guru/staf (jabatan, pendidikan, motto, HP) — hanya baca</td></tr></tbody></table>
+<hr />
+<h2>✅ Rutinitas rutin Kepala Sekolah</h2>
+<table><thead><tr><th style="text-align:left">Waktu</th><th style="text-align:left">Kegiatan</th><th style="text-align:left">Lokasi</th></tr></thead><tbody><tr><td style="text-align:left">Pagi</td><td style="text-align:left">Cek <strong>Ketepatan Jadwal Hari Ini</strong> → tekan <strong>✅ Tandai Hadir</strong> untuk kelas yang belum dipresensi</td><td style="text-align:left">Dashboard</td></tr><tr><td style="text-align:left">Pagi</td><td style="text-align:left">Cek <strong>KPI Guru</strong> → tekan <strong>🔔 Ingatkan</strong> untuk guru yang administrasinya belum lengkap</td><td style="text-align:left"><code>/principal/supervision</code></td></tr><tr><td style="text-align:left">Harian</td><td style="text-align:left">Pantau <strong>Pemantauan Pekerjaan Guru 7 Hari</strong> &amp; <strong>Pipeline Tugas</strong></td><td style="text-align:left">Dashboard</td></tr><tr><td style="text-align:left">Mingguan</td><td style="text-align:left">Lakukan <strong>Observasi Kelas / PKG</strong> minimal untuk guru binaan</td><td style="text-align:left"><code>/principal/supervision</code></td></tr><tr><td style="text-align:left">Awal tahun</td><td style="text-align:left"><strong>Bagikan Prota</strong> + <strong>Adaptasi Kurikulum</strong></td><td style="text-align:left">Dashboard</td></tr><tr><td style="text-align:left">Bulanan</td><td style="text-align:left">Periksa <strong>Kehadiran &amp; Jam Kerja</strong>, input <strong>Inventaris</strong> &amp; <strong>BOP</strong></td><td style="text-align:left"><code>/principal/supervision</code>, <code>/export-center</code></td></tr><tr><td style="text-align:left">Bulanan/akhir semester</td><td style="text-align:left"><strong>Unduh CSV</strong> untuk Dapodik &amp; LPJ, cetak KPI/PKG</td><td style="text-align:left"><code>/export-center</code></td></tr><tr><td style="text-align:left">Kapan saja</td><td style="text-align:left">Input/koreksi <strong>Evaluasi</strong> kelas</td><td style="text-align:left">Dashboard → Update Pencapaian Akademik</td></tr></tbody></table>
+<h2>🆘 Troubleshooting Kepala Sekolah</h2>
+<table><thead><tr><th style="text-align:left">Gejala</th><th style="text-align:left">Solusi</th></tr></thead><tbody><tr><td style="text-align:left">Guru tidak menerima Prota/Adaptasi</td><td style="text-align:left">Pastikan <strong>Target Guru</strong> benar (bila dikosongkan → semua guru cabang) dan guru berada di <strong>cabang yang sama</strong>.</td></tr><tr><td style="text-align:left">Angka KPI guru selalu 0%</td><td style="text-align:left">Guru belum mengisi pada <strong>minggu berjalan</strong> (Senin–hari ini). Tekan <strong>🔔 Ingatkan</strong>.</td></tr><tr><td style="text-align:left">“RPPH minggu ini” bernilai 0 padahal sudah dibuat</td><td style="text-align:left">Pastikan RPPH guru punya <strong>tanggal/awal minggu dalam minggu berjalan</strong> dan statusnya <strong>FINAL</strong> (untuk hitungan final).</td></tr><tr><td style="text-align:left">Cetak (KPI/PKG/Inventaris) tidak muncul</td><td style="text-align:left">Izinkan <strong>popup</strong> untuk alamat aplikasi.</td></tr><tr><td style="text-align:left">Tombol <strong>✅ Tandai Hadir</strong> tidak muncul</td><td style="text-align:left">Berarti semua anak kelas itu sudah dipresensi hari ini.</td></tr><tr><td style="text-align:left">Data antar cabang tercampur/tidak terlihat</td><td style="text-align:left">Periksa pemilih <strong>cabang</strong> di navbar; data dipisah per cabang.</td></tr></tbody></table>
+</body></html>

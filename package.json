@@ -1,0 +1,47 @@
+{
+  "name": "mbois",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "test:auth": "node scripts/test-cloudAuth.mjs",
+    "test:media": "node scripts/test-media.mjs",
+    "test:help": "node scripts/test-help-kb.mjs",
+    "help:kb": "node scripts/build-help-kb.mjs",
+    "docs:pdf": "node scripts/md-to-pdf.mjs",
+    "docs:guru": "node scripts/md-to-pdf.mjs tutorial/01-PANDUAN-GURU.md",
+    "docs:kepsek": "node scripts/md-to-pdf.mjs tutorial/02-PANDUAN-KEPALA-SEKOLAH.md",
+    "docs:ortu": "node scripts/md-to-pdf.mjs tutorial/03-PANDUAN-ORANGTUA.md",
+    "docs:admin": "node scripts/md-to-pdf.mjs tutorial/04-PANDUAN-ADMIN.md",
+    "docs:demo": "node scripts/md-to-pdf.mjs tutorial/05-AKUN-DEMO.md tutorial/07-AKUN-DEMO-UNTUK-ADMIN.md",
+    "docs:status": "node scripts/md-to-pdf.mjs tutorial/06-STATUS-FITUR.md",
+    "docs:all": "node scripts/md-to-pdf.mjs tutorial/00-INDEX.md tutorial/01-PANDUAN-GURU.md tutorial/02-PANDUAN-KEPALA-SEKOLAH.md tutorial/03-PANDUAN-ORANGTUA.md tutorial/04-PANDUAN-ADMIN.md tutorial/05-AKUN-DEMO.md tutorial/06-STATUS-FITUR.md tutorial/07-AKUN-DEMO-UNTUK-ADMIN.md"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.105.4",
+    "date-fns": "^4.1.0",
+    "lucide-react": "^1.14.0",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6",
+    "react-router-dom": "^7.15.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "autoprefixer": "^10.5.4",
+    "eslint": "^10.3.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "globals": "^17.6.0",
+    "postcss": "^8.5.23",
+    "tailwindcss": "^3.4.17",
+    "vite": "^8.0.12"
+  }
+}

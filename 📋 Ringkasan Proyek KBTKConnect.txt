@@ -1,0 +1,31 @@
+📋 Ringkasan Proyek KBTKConnect (PAUD / KB-TK Terpadu)
+
+Status Pengembangan: SELESAI & SIAP DIJALANKAN DI LOCALHOST
+
+Fitur yang Telah Dibuat:
+1. Program Kerja Kurikulum 1 Tahun Ajaran (Semester 1 & 2, KB, TK-A, TK-B)
+2. Laporan Perkembangan & Evaluasi Siswa (BSB, BSH, MB, BB & Rapor Digital Siap Cetak PDF)
+3. Upload Kegiatan Belajar Mengajar (KBM) dengan Komentar & Apresiasi Orang Tua
+4. Upload Kegiatan Sekolah (Outing Class, Manasik Haji, Kartinian, Pentas Seni)
+5. Direktori Guru & Staf Pendidik Lengkap
+6. Galeri Prestasi & Kejuaraan Sekolah
+7. Fitur Chat Direct 1-on-1 antara Orang Tua & Guru
+8. Ticker Running Text Pengumuman Informasi Sekolah
+9. Cloud Media Gallery (Terhubung Supabase Storage / Local Fallback)
+10. Presensi Online Siswa & Rekap Harian
+11. Jadwal Kegiatan Harian & Menu Snack Sehat Anak
+
+Struktur Utama:
+- src/App.jsx - Routing & Role Authorization
+- src/context/AppContext.jsx - Global State Management & CRUD
+- src/data/mockData.js - Data Awal KB-TK Komprehensif
+- src/components/StudentReportCard.jsx - Komponen Rapor Digital & Cetak PDF
+
+Cara Menjalankan Server Localhost:
+- Terminal: npm run dev
+- Akses: http://localhost:5173
+
+Akun Login Demo:
+- Super Admin: admin / admin123
+- Guru (TK-A): bundasari / sari123
+- Orang Tua: ibufatimah / fatimah123

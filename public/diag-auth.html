@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>KBTKConnect — Diagnosa Auth &amp; Data Lokal</title>
+  <style>
+    body { font-family: Consolas, monospace; background:#0f172a; color:#e2e8f0; padding:20px; font-size:13px; }
+    h1 { color:#a78bfa; font-size:18px; } h2 { color:#f472b6; font-size:14px; margin-top:22px; }
+    pre { background:#1e293b; padding:12px; border-radius:10px; overflow:auto; white-space:pre-wrap; }
+    .ok { color:#4ade80; } .bad { color:#f87171; } .warn { color:#fbbf24; }
+    button { background:#7B2FBE; color:#fff; border:0; padding:10px 16px; border-radius:10px; font-weight:700; cursor:pointer; margin-right:8px; }
+  </style>
+</head>
+<body>
+  <h1>Diagnosa Auth &amp; Data Lokal — KBTKConnect</h1>
+  <p id="ctx"></p>
+  <button onclick="copyAll()">📋 Copy semua hasil</button><span id="copyOut"></span>
+  <div id="out"></div>
+
+  <script>
+    const lines = [];
+    const log = (s) => { lines.push(s); };
+    const esc = (s) => String(s).replace(/[<>&]/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
+    const isSecure = window.isSecureContext;
+    const hasSubtle = !!(window.crypto && window.crypto.subtle);
+    document.getElementById('ctx').innerHTML =
+      'Origin: <b>' + location.origin + '</b><br>Secure context: ' +
+      (isSecure ? '<span class="ok">YES</span>' : '<span class="bad">NO</span>') +
+      '<br>crypto.subtle: ' + (hasSubtle ? '<span class="ok">TERSEDIA</span>' : '<span class="bad">TIDAK ADA</span>');
+    log('ORIGIN=' + location.origin);
+    log('isSecureContext=' + isSecure);
+    log('crypto.subtle=' + hasSubtle);
+
+    const out = document.getElementById('out');
+    const section = (title, html) => { out.innerHTML += '<h2>' + title + '</h2><pre>' + html + '</pre>'; };
+
+    async function sha256Hex(text) {
+      const d = new TextEncoder().encode(String(text));
+      if (!hasSubtle) throw new Error('crypto.subtle tidak tersedia (bukan secure context)');
+      const dig = await crypto.subtle.digest('SHA-256', d);
+      return Array.from(new Uint8Array(dig)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+    const SUPA_URL = 'https://yoypporcaweqqdfnaneyn.supabase.co';
+
+    (async () => {
+      section('Kunci localStorage', esc(Object.keys(localStorage).join('\n') || '(kosong)'));
+
+      const u = localStorage.getItem('kbtk_user_v2');
+      section('kbtk_user_v2 (sesi tersimpan)', esc(u || '(tidak ada)'));
+
+      let refHash = 'n/a';
+      try { refHash = await sha256Hex('admin123'); } catch (e) { refHash = 'GAGAL: ' + e.message; }
+      section('Referensi SHA-256("admin123")', esc(refHash));
+      log('SHA256_admin123=' + refHash);
+
+      const raw = localStorage.getItem('kbtk_db_v2');
+      if (!raw) {
+        section('kbtk_db_v2', '<span class="warn">tidak ada — app akan pakai seed bootstrap admin/admin123</span>');
+        log('kbtk_db_v2=ABSENT');
+      } else {
+        let db = null;
+        try { db = JSON.parse(raw); } catch (e) { section('kbtk_db_v2', '<span class="bad">JSON RUSAK: ' + esc(e.message) + '</span>'); }
+        if (db) {
+          const accs = db.userAccounts || [];
+          let tbl = 'jumlah akun: ' + accs.length + '\n\n';
+          for (const a of accs) {
+            const p = String(a.password ?? '');
+            const isHash = /^[a-f0-9]{64}$/i.test(p);
+            const match = isHash ? (p.toLowerCase() === String(refHash).toLowerCase()) : (p === 'admin123');
+            tbl += `id=${a.id} | username=${a.username} | role=${a.role} | isActive=${a.isActive}` +
+                   `\n   password: ${isHash ? 'HASH-64hex' : 'PLAINTEXT'} | panjang=${p.length} | prefix=${p.slice(0, 12)}` +
+                   ` | cocok_dengan_admin123=${match ? 'YA' : 'TIDAK'}\n`;
+          }
+          section('kbtk_db_v2 → userAccounts', esc(tbl));
+          log('ACCOUNTS=' + JSON.stringify(accs.map(a => ({ username: a.username, role: a.role, isActive: a.isActive, pw: /^[a-f0-9]{64}$/i.test(String(a.password || '')) ? 'hash' : 'plain' }))));
+          const counts = {};
+          for (const k of Object.keys(db)) counts[k] = Array.isArray(db[k]) ? db[k].length : typeof db[k];
+          section('kbtk_db_v2 → jumlah isi per tabel', esc(JSON.stringify(counts, null, 2)));
+        }
+      }
+
+      let netRes = 'tidak diuji';
+      try {
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), 8000);
+        const r = await fetch(SUPA_URL + '/auth/v1/health', { signal: ctrl.signal });
+        clearTimeout(t);
+        netRes = 'HTTP ' + r.status + ' (project HIDUP)';
+      } catch (e) { netRes = 'GAGAL: ' + e.message; }
+      section('Uji koneksi cloud (' + esc(SUPA_URL) + ')', netRes);
+      log('CLOUD=' + netRes);
+
+      out.innerHTML += '<h2>Perbaikan cepat (opsional)</h2><pre>' +
+        'Klik tombol ini HANYA jika akun admin lokal terbukti rusak.\n' +
+        'Tindakan: mengembalikan akun bootstrap admin (admin / admin123) di localStorage.\n' +
+        'Data lain (guru, ortu, anak, kelas, KBM, dst.) TIDAK diubah.</pre>' +
+        '<button onclick="repairAdmin()">🔧 Kembalikan akun bootstrap admin/admin123</button>' +
+        '<div id="repairOut"></div>';
+    })();
+
+    function copyAll() {
+      navigator.clipboard.writeText(lines.join('\n')).then(
+        () => document.getElementById('copyOut').innerHTML = ' <span class="ok">✔ tersalin ke clipboard</span>',
+        () => document.getElementById('copyOut').innerHTML = ' <span class="bad">✘ gagal menyalin</span>'
+      );
+    }
+
+    function repairAdmin() {
+      try {
+        const raw = localStorage.getItem('kbtk_db_v2');
+        const db = raw ? JSON.parse(raw) : {};
+        db.userAccounts = Array.isArray(db.userAccounts) ? db.userAccounts : [];
+        const admin = { id: 'acc-admin', username: 'admin', password: 'admin123', role: 'superadmin',
+          userId: 'admin', isActive: true, name: 'Administrator Sekolah' };
+        const i = db.userAccounts.findIndex(a => a.username === 'admin' || a.id === 'acc-admin');
+        if (i >= 0) db.userAccounts[i] = admin; else db.userAccounts.push(admin);
+        localStorage.setItem('kbtk_db_v2', JSON.stringify(db));
+        localStorage.removeItem('kbtk_user_v2');
+        document.getElementById('repairOut').innerHTML = ' ✔ Selesai. Buka <a style="color:#a78bfa" href="/login">/login</a> lalu masuk dengan admin / admin123.';
+      } catch (e) {
+        document.getElementById('repairOut').innerHTML = ' ✘ Gagal: ' + e.message;
+      }
+    }
+  </script>
+</body>
+</html>

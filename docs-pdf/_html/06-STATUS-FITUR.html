@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8" />
+<title>✅ STATUS FITUR &amp; KELOLA DATA (Audit untuk Trial) — MBOIS</title>
+<style>
+  @page { size: A4; margin: 14mm 12mm 16mm 12mm; }
+  * { box-sizing: border-box; }
+  body { font-family: 'Segoe UI', 'Segoe UI Emoji', 'Noto Color Emoji', Arial, sans-serif;
+         font-size: 10.5pt; line-height: 1.55; color: #1e1b4b; margin: 0; }
+  .cover { border-bottom: 3px solid #7B2FBE; padding-bottom: 8px; margin-bottom: 14px; }
+  .cover .brand { font-size: 9pt; font-weight: 700; letter-spacing: .08em;
+                  text-transform: uppercase; color: #7B2FBE; }
+  .cover h1 { font-size: 17pt; margin: 4px 0 2px; }
+  .cover .meta { font-size: 8.5pt; color: #64748b; }
+  h1 { font-size: 15pt; margin: 18px 0 6px; color: #7B2FBE; }
+  h2 { font-size: 12.5pt; margin: 16px 0 6px; color: #1e1b4b;
+       border-left: 4px solid #EE43A6; padding-left: 8px; }
+  h3 { font-size: 11pt; margin: 13px 0 4px; color: #1e1b4b; }
+  h4, h5, h6 { font-size: 10.5pt; margin: 10px 0 4px; }
+  h1, h2, h3, h4 { page-break-after: avoid; }
+  p { margin: 5px 0; }
+  ul, ol { margin: 5px 0 5px 18px; padding: 0; }
+  li { margin: 2px 0; }
+  hr { border: 0; border-top: 1px solid #e2e0ed; margin: 12px 0; }
+  blockquote { margin: 8px 0; padding: 7px 10px; background: #faf5ff;
+               border-left: 4px solid #a855f7; border-radius: 6px; }
+  code { background: #f1f0f9; padding: 1px 4px; border-radius: 4px;
+         font-family: Consolas, 'Courier New', monospace; font-size: 9pt; }
+  pre.code { background: #f8f7fc; border: 1px solid #e2e0ed; border-radius: 6px;
+             padding: 8px 10px; white-space: pre-wrap; word-break: break-word; }
+  pre.code code { background: none; padding: 0; font-size: 9pt; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 9pt;
+          page-break-inside: auto; }
+  th, td { border: 1px solid #d8d5e6; padding: 4px 6px; vertical-align: top;
+           word-break: break-word; }
+  th { background: #ede9f8; font-weight: 700; }
+  tr { page-break-inside: avoid; }
+  thead { display: table-header-group; }
+  a { color: #7B2FBE; text-decoration: none; }
+</style></head>
+<body>
+  <div class="cover">
+    <div class="brand">MBOIS - Manajemen Belajar &amp; Operasional Interaktif Sekolah</div>
+    <h1>✅ STATUS FITUR &amp; KELOLA DATA (Audit untuk Trial) — MBOIS</h1>
+    <div class="meta">Berkas sumber: tutorial/06-STATUS-FITUR.md &middot; Dicetak: 11 Oktober 2026</div>
+  </div>
+  <h1>✅ STATUS FITUR &amp; KELOLA DATA (Audit untuk Trial) — MBOIS</h1>
+<blockquote>Diperiksa langsung dari kode: <code>src/context/AppContext.jsx</code> (lapisan data + sinkron cloud),<br />halaman-halaman UI, serta skema <code>supabase_schema_kbtk.sql</code> (tabel &amp; RLS).<br />Tanggal audit: 2026-10-09.</blockquote>
+<h2>1. Ringkasan</h2>
+<ul>
+<li><strong>Semua tab/menu yang tampil sudah berfungsi</strong> (tidak ada tombol "hiasan").</li>
+<li><strong>Setiap tambah/edit/hapus langsung tersimpan</strong> ke <strong>localStorage</strong> (langsung) dan</li>
+</ul>
+<p><strong>best-effort ke cloud Supabase</strong> (butuh internet; kalau offline, data tetap aman lokal<br />lalu dikirim ulang saat tersambung).</p>
+<ul>
+<li>Sejak pembaruan ini, <strong>hampir semua konten punya tombol Hapus/Edit</strong> —</li>
+</ul>
+<p>lihat tabel di bawah.</p>
+<ul>
+<li>Satu langkah wajib agar hapus/koreksi <strong>tersinkron ke cloud</strong>:</li>
+</ul>
+<p>jalankan <strong><code>supabase_patch_blok14_kelola_konten.sql</code></strong> di Supabase SQL Editor<br />(idempotent, aman diulang). Tanpa file ini, penghapusan hanya berlaku di perangkat<br />setempat dan bisa muncul kembali setelah sinkronisasi.</p>
+<h2>2. Cara kerja penyimpanan (penting untuk ujicoba)</h2>
+<table><thead><tr><th style="text-align:left">Lapisan</th><th style="text-align:left">Perilaku</th></tr></thead><tbody><tr><td style="text-align:left"><strong>LocalStorage</strong> (<code>kbtk_db_v1</code>)</td><td style="text-align:left">Semua perubahan langsung tersimpan otomatis. Aplikasi tetap jalan saat offline.</td></tr><tr><td style="text-align:left"><strong>Cloud Supabase</strong></td><td style="text-align:left">Setiap aksi <code>pushRow</code>, <code>deleteRow</code>, <code>mergeTable</code> mengirim/menarik data. Bila gagal → hanya muncul peringatan di console, aplikasi tetap normal.</td></tr><tr><td style="text-align:left"><strong>Sinkronisasi saat buka aplikasi</strong></td><td style="text-align:left"><code>mergeTable()</code> menyatukan data lokal &amp; cloud per tabel (mengisi yang belum ada, memperbarui yang sudah ada).</td></tr><tr><td style="text-align:left"><strong>Isolasi cabang</strong></td><td style="text-align:left">Data dipisah per cabang; akun otomatis terikat ke cabangnya.</td></tr></tbody></table>
+<h2>3. Audit per fitur</h2>
+<p>Legenda: ✅ tersedia &amp; tersimpan otomatis · ➖ sengaja tidak ada (bukan bug) · 🔄 ditambahkan pada pembaruan ini</p>
+<h3>A. Admin</h3>
+<table><thead><tr><th style="text-align:left">Fitur</th><th style="text-align:left">Tambah</th><th style="text-align:left">Edit</th><th style="text-align:left">Hapus</th></tr></thead><tbody><tr><td style="text-align:left">Akun guru/kepala sekolah</td><td style="text-align:left">✅</td><td style="text-align:left">✅</td><td style="text-align:left">✅</td></tr><tr><td style="text-align:left">Akun orang tua</td><td style="text-align:left">✅</td><td style="text-align:left">✅</td><td style="text-align:left">✅</td></tr><tr><td style="text-align:left">Data ananda + penautan ortu</td><td style="text-align:left">✅</td><td style="text-align:left">✅ (via Edit akun)</td><td style="text-align:left">✅</td></tr><tr><td style="text-align:left">Broadcast</td><td style="text-align:left">✅</td><td style="text-align:left">➖</td><td style="text-align:left">✅</td></tr><tr><td style="text-align:left">Running text / pengumuman</td><td style="text-align:left">✅ (on/off)</td><td style="text-align:left">➖</td><td style="text-align:left">✅</td></tr><tr><td style="text-align:left"><strong>Jadwal harian</strong> 🔄</td><td style="text-align:left">✅</td><td style="text-align:left">✅</td><td style="text-align:left">✅</td></tr><tr><td style="text-align:left"><strong>Menu snack</strong> 🔄</td><td style="text-align:left">✅</td><td style="text-align:left">✅</td><td style="text-align:left">✅</td></tr><tr><td style="text-align:left">Kegiatan/Event</td><td style="text-align:left">✅</td><td style="text-align:left">🔄</td><td style="text-align:left">🔄</td></tr><tr><td style="text-align:left">Prestasi</td><td style="text-align:left">✅</td><td style="text-align:left">🔄</td><td style="text-align:left">🔄</td></tr><tr><td style="text-align:left">Galeri</td><td style="text-align:left">✅</td><td style="text-align:left">🔄 (judul/kategori)</td><td style="text-align:left">🔄</td></tr></tbody></table>
+<h3>B. Guru</h3>
+<table><thead><tr><th style="text-align:left">Fitur</th><th style="text-align:left">Tambah</th><th style="text-align:left">Edit</th><th style="text-align:left">Hapus</th></tr></thead><tbody><tr><td style="text-align:left">Presensi siswa (harian)</td><td style="text-align:left">✅ (upsert)</td><td style="text-align:left">✅ (klik ulang)</td><td style="text-align:left">➖</td></tr><tr><td style="text-align:left">Upload KBM + foto (maks 5)</td><td style="text-align:left">✅</td><td style="text-align:left">🔄 (placeholder: judul/deskripsi lewat <code>updateKbmActivity</code>)</td><td style="text-align:left">🔄 (ikut menghapus komentar)</td></tr><tr><td style="text-align:left">Laporan harian + foto</td><td style="text-align:left">✅ (upsert per anak/tanggal)</td><td style="text-align:left">✅ (<strong>kirim ulang</strong> = menimpa)</td><td style="text-align:left">🔄</td></tr><tr><td style="text-align:left">Buku kenangan/dokumentasi</td><td style="text-align:left">✅</td><td style="text-align:left">🔄 (<code>updateDocumentation</code>)</td><td style="text-align:left">🔄</td></tr><tr><td style="text-align:left">Bank CP/TP</td><td style="text-align:left">✅</td><td style="text-align:left">✅</td><td style="text-align:left">✅</td></tr><tr><td style="text-align:left">RPPH/RPPM (draft→FINAL, cetak)</td><td style="text-align:left">✅</td><td style="text-align:left">✅</td><td style="text-align:left">✅</td></tr><tr><td style="text-align:left">Tema P5</td><td style="text-align:left">✅</td><td style="text-align:left">✅</td><td style="text-align:left">✅</td></tr><tr><td style="text-align:left">Asesmen 4 jenis + foto</td><td style="text-align:left">✅</td><td style="text-align:left">➖ (buat ulang)</td><td style="text-align:left">✅</td></tr><tr><td style="text-align:left">Draft e-Rapor (salin/cetak)</td><td style="text-align:left">✅ (otomatis)</td><td style="text-align:left">–</td><td style="text-align:left">–</td></tr><tr><td style="text-align:left">Jurnal mengajar</td><td style="text-align:left">✅</td><td style="text-align:left">✅</td><td style="text-align:left">✅</td></tr><tr><td style="text-align:left">Presensi guru MASUK/PULANG</td><td style="text-align:left">✅</td><td style="text-align:left">✅</td><td style="text-align:left">➖</td></tr><tr><td style="text-align:left">Program Kurikulum 1 tahun</td><td style="text-align:left">✅</td><td style="text-align:left">🔄</td><td style="text-align:left">🔄</td></tr><tr><td style="text-align:left">Evaluasi &amp; Rapor siswa</td><td style="text-align:left">✅ (upsert)</td><td style="text-align:left">✅ (tanggal sama = koreksi)</td><td style="text-align:left">🔄 (Riwayat di halaman Evaluasi)</td></tr><tr><td style="text-align:left">Komentar &amp; emoji</td><td style="text-align:left">✅</td><td style="text-align:left">➖ (emoji bisa diganti)</td><td style="text-align:left">🔄 (milik sendiri; Admin semua)</td></tr></tbody></table>
+<h3>C. Kepala Sekolah</h3>
+<table><thead><tr><th style="text-align:left">Fitur</th><th style="text-align:left">Tambah</th><th style="text-align:left">Edit</th><th style="text-align:left">Hapus</th></tr></thead><tbody><tr><td style="text-align:left">Bagikan Prota</td><td style="text-align:left">✅</td><td style="text-align:left">➖ (bagikan versi baru)</td><td style="text-align:left">🔄</td></tr><tr><td style="text-align:left">Bagikan Adaptasi Kurikulum</td><td style="text-align:left">✅</td><td style="text-align:left">➖</td><td style="text-align:left">🔄</td></tr><tr><td style="text-align:left">Pipeline/checklist tugas</td><td style="text-align:left">✅</td><td style="text-align:left">✅ (ubah status)</td><td style="text-align:left">✅</td></tr><tr><td style="text-align:left">Monitoring pekerjaan guru 7 hari</td><td style="text-align:left">– (otomatis)</td><td style="text-align:left">–</td><td style="text-align:left">–</td></tr><tr><td style="text-align:left">Ketepatan jadwal (✅ Tandai Hadir massal)</td><td style="text-align:left">✅</td><td style="text-align:left">✅</td><td style="text-align:left">➖</td></tr><tr><td style="text-align:left">Pencapaian akademik + Input/Edit evaluasi</td><td style="text-align:left">✅</td><td style="text-align:left">✅ (tanggal sama)</td><td style="text-align:left">➖ (hapus dari halaman guru)</td></tr><tr><td style="text-align:left">KPI guru + 🔔 Ingatkan</td><td style="text-align:left">✅ (buat tugas)</td><td style="text-align:left">–</td><td style="text-align:left">–</td></tr><tr><td style="text-align:left">Supervisi &amp; PKG (rubrik 16 indikator)</td><td style="text-align:left">✅</td><td style="text-align:left">✅</td><td style="text-align:left">✅</td></tr><tr><td style="text-align:left">Rubrik PKG (indikator)</td><td style="text-align:left">✅</td><td style="text-align:left">➖</td><td style="text-align:left">✅</td></tr><tr><td style="text-align:left">Kehadiran &amp; jam kerja guru</td><td style="text-align:left">✅</td><td style="text-align:left">✅ (timpa status)</td><td style="text-align:left">➖</td></tr><tr><td style="text-align:left">Ekspor CSV (9 dataset)</td><td style="text-align:left">✅ (unduh)</td><td style="text-align:left">–</td><td style="text-align:left">–</td></tr><tr><td style="text-align:left">Inventaris</td><td style="text-align:left">✅</td><td style="text-align:left">✅ (kondisi)</td><td style="text-align:left">✅</td></tr><tr><td style="text-align:left">BOP/LPJ</td><td style="text-align:left">✅</td><td style="text-align:left">➖</td><td style="text-align:left">✅</td></tr></tbody></table>
+<h3>D. Orang Tua</h3>
+<table><thead><tr><th style="text-align:left">Fitur</th><th style="text-align:left">Tambah</th><th style="text-align:left">Hapus</th></tr></thead><tbody><tr><td style="text-align:left">Emoji + komentar (KBM, kenangan, laporan harian, galeri)</td><td style="text-align:left">✅</td><td style="text-align:left">🔄 (milik sendiri)</td></tr><tr><td style="text-align:left">Like/apresiasi KBM</td><td style="text-align:left">✅ (toggle)</td><td style="text-align:left">✅ (toggle ulang)</td></tr><tr><td style="text-align:left">Motivasi/respon untuk wali kelas</td><td style="text-align:left">✅</td><td style="text-align:left">➖</td></tr><tr><td style="text-align:left">Tanda "sudah dibaca" (guru)</td><td style="text-align:left">✅</td><td style="text-align:left">–</td></tr></tbody></table>
+<h2>4. Data yang memang read-only (bukan bug)</h2>
+<table><thead><tr><th style="text-align:left">Data</th><th style="text-align:left">Keterangan</th></tr></thead><tbody><tr><td style="text-align:left">Jadwal harian &amp; menu snack (versi lama)</td><td style="text-align:left">Sebelumnya hanya ada di kode; <strong>kini bisa dikelola Admin</strong> (tab <em>Jadwal</em> &amp; <em>Snack</em>) 🔄</td></tr><tr><td style="text-align:left">Direktori guru (<code>/teachers</code>)</td><td style="text-align:left">Profil guru diisi Admin; halaman ini hanya menampilkan</td></tr><tr><td style="text-align:left">Kalender akademik</td><td style="text-align:left">Bawaan sistem (belum ada UI pengelolaan)</td></tr><tr><td style="text-align:left">Daftar chat</td><td style="text-align:left">Percakapan ikut data yang ada; belum ada tombol "buat percakapan baru"</td></tr><tr><td style="text-align:left">Presensi siswa (hapus)</td><td style="text-align:left">Tidak dihapus agar riwayat kehadiran tetap utuh (koreksi cukup ubah status)</td></tr></tbody></table>
+<h2>5. Cara memverifikasi sendiri setelah deploy (5 menit)</h2>
+<ol>
+<li>Login <code>guru</code> → <strong>Upload KBM</strong> 1 postingan → <strong>Hapus</strong> postingan itu → <strong>refresh (F5)</strong> →</li>
+</ol>
+<p>postingan harus <strong>tetap hilang</strong> (bukti sinkron ke cloud; jalankan BLOK 14 lebih dulu).</p>
+<ol>
+<li>Login <code>admin</code> → tab <strong>Jadwal</strong> → tambah 1 kegiatan → <strong>Koreksi</strong> jamnya → <strong>Hapus</strong>.</li>
+<li>Login <code>ortu</code> → beri <strong>emoji + komentar</strong> pada KBM → login <code>guru</code> → badge <strong>🔔 respon</strong> →</li>
+</ol>
+<p><strong>Tandai Dibaca</strong> → refresh → badge tidak kembali.</p>
+<ol>
+<li>Login <code>kepsek</code> → <strong>Bagikan Prota</strong> → dokumen muncul di dashboard <code>guru</code> → <strong>Hapus Prota</strong>.</li>
+<li>Login <code>guru</code> → <strong>Evaluasi</strong> anak → cek kartu <strong>Riwayat Evaluasi &amp; Rapor</strong> → coba <strong>🗑️</strong>.</li>
+</ol>
+<h2>6. Catatan sebelum trial dibuka lebih luas</h2>
+<table><thead><tr><th style="text-align:left">Hal</th><th style="text-align:left">Tindakan</th></tr></thead><tbody><tr><td style="text-align:left">Policy cloud</td><td style="text-align:left">Masih <code>USING (TRUE)</code> (terbuka) — cukup untuk trial internal; perketat sebelum data nyata</td></tr><tr><td style="text-align:left">Hapus data dummy</td><td style="text-align:left">Hapus manual dari tab admin, atau jalankan blok reset terpisah</td></tr><tr><td style="text-align:left">Ganti password demo</td><td style="text-align:left">Tab <strong>Pengguna → ✏️ Edit → Password baru</strong></td></tr><tr><td style="text-align:left">Backup</td><td style="text-align:left">Unduh CSV dari <strong>Ekspor</strong> secara berkala (data lokal bisa hilang bila browser dibersihkan)</td></tr></tbody></table>
+</body></html>

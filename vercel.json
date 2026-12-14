@@ -1,0 +1,6 @@
+{
+  "//": "MBOIS — konfigurasi Vercel: SPA rewrite agar semua rute React Router tidak 404 saat di-refresh.",
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

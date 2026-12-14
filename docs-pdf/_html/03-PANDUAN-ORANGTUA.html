@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8" />
+<title>👪 PANDUAN ORANG TUA / WALI — MBOIS</title>
+<style>
+  @page { size: A4; margin: 14mm 12mm 16mm 12mm; }
+  * { box-sizing: border-box; }
+  body { font-family: 'Segoe UI', 'Segoe UI Emoji', 'Noto Color Emoji', Arial, sans-serif;
+         font-size: 10.5pt; line-height: 1.55; color: #1e1b4b; margin: 0; }
+  .cover { border-bottom: 3px solid #7B2FBE; padding-bottom: 8px; margin-bottom: 14px; }
+  .cover .brand { font-size: 9pt; font-weight: 700; letter-spacing: .08em;
+                  text-transform: uppercase; color: #7B2FBE; }
+  .cover h1 { font-size: 17pt; margin: 4px 0 2px; }
+  .cover .meta { font-size: 8.5pt; color: #64748b; }
+  h1 { font-size: 15pt; margin: 18px 0 6px; color: #7B2FBE; }
+  h2 { font-size: 12.5pt; margin: 16px 0 6px; color: #1e1b4b;
+       border-left: 4px solid #EE43A6; padding-left: 8px; }
+  h3 { font-size: 11pt; margin: 13px 0 4px; color: #1e1b4b; }
+  h4, h5, h6 { font-size: 10.5pt; margin: 10px 0 4px; }
+  h1, h2, h3, h4 { page-break-after: avoid; }
+  p { margin: 5px 0; }
+  ul, ol { margin: 5px 0 5px 18px; padding: 0; }
+  li { margin: 2px 0; }
+  hr { border: 0; border-top: 1px solid #e2e0ed; margin: 12px 0; }
+  blockquote { margin: 8px 0; padding: 7px 10px; background: #faf5ff;
+               border-left: 4px solid #a855f7; border-radius: 6px; }
+  code { background: #f1f0f9; padding: 1px 4px; border-radius: 4px;
+         font-family: Consolas, 'Courier New', monospace; font-size: 9pt; }
+  pre.code { background: #f8f7fc; border: 1px solid #e2e0ed; border-radius: 6px;
+             padding: 8px 10px; white-space: pre-wrap; word-break: break-word; }
+  pre.code code { background: none; padding: 0; font-size: 9pt; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 9pt;
+          page-break-inside: auto; }
+  th, td { border: 1px solid #d8d5e6; padding: 4px 6px; vertical-align: top;
+           word-break: break-word; }
+  th { background: #ede9f8; font-weight: 700; }
+  tr { page-break-inside: avoid; }
+  thead { display: table-header-group; }
+  a { color: #7B2FBE; text-decoration: none; }
+</style></head>
+<body>
+  <div class="cover">
+    <div class="brand">MBOIS - Manajemen Belajar &amp; Operasional Interaktif Sekolah</div>
+    <h1>👪 PANDUAN ORANG TUA / WALI — MBOIS</h1>
+    <div class="meta">Berkas sumber: tutorial/03-PANDUAN-ORANGTUA.md &middot; Dicetak: 11 Oktober 2026</div>
+  </div>
+  <h1>👪 PANDUAN ORANG TUA / WALI — MBOIS</h1>
+<blockquote>Semua langkah memakai akun <strong>Orang Tua</strong>. Dashboard: <code>http://localhost:5173/parent/dashboard</code><br />Lihat juga: <code>00-INDEX.md</code> (login, istilah, catatan umum).</blockquote>
+<h2>Daftar isi</h2>
+<table><thead><tr><th style="text-align:left">Kode</th><th style="text-align:left">Fitur</th><th style="text-align:left">Halaman</th></tr></thead><tbody><tr><td style="text-align:left">A</td><td style="text-align:left">Login &amp; <strong>pemilih anak</strong></td><td style="text-align:left">navbar + <code>/parent/dashboard</code></td></tr><tr><td style="text-align:left">B</td><td style="text-align:left">Dashboard: pengumuman, <strong>Laporan Hari Ini</strong>, menu cepat, tema bulan ini, buku kenangan, jadwal, menu snack, <strong>feed KBM</strong></td><td style="text-align:left"><code>/parent/dashboard</code></td></tr><tr><td style="text-align:left">C</td><td style="text-align:left"><strong>Rapor &amp; Evaluasi</strong> (3 tab) + kirim motivasi</td><td style="text-align:left"><code>/parent/evaluations</code></td></tr><tr><td style="text-align:left">D</td><td style="text-align:left"><strong>Buku Kenangan Ananda</strong></td><td style="text-align:left"><code>/parent/documentation</code></td></tr><tr><td style="text-align:left">E</td><td style="text-align:left"><strong>Info Sekolah</strong> (Kurikulum 1 Tahun, Prestasi, Galeri)</td><td style="text-align:left"><code>/parent/school-info</code></td></tr><tr><td style="text-align:left">F</td><td style="text-align:left"><strong>Chat dengan Guru</strong></td><td style="text-align:left"><code>/messages</code></td></tr><tr><td style="text-align:left">G</td><td style="text-align:left"><strong>Galeri Sekolah</strong></td><td style="text-align:left"><code>/gallery</code></td></tr></tbody></table>
+<hr />
+<h2>A. Login &amp; Memilih Anak</h2>
+<ol>
+<li>Login dengan <strong>Username/ID Akun</strong> + <strong>Kata Sandi</strong> dari Admin → otomatis masuk dashboard orang tua.</li>
+<li>Bila Anda memiliki <strong>lebih dari satu anak</strong> di sekolah, gunakan <strong>pemilih anak</strong> di navbar untuk berpindah.</li>
+<li>Seluruh isi dashboard <strong>selalu mengikuti anak yang sedang dipilih</strong> (nama &amp; kelas tampil di header).</li>
+</ol>
+<p><strong>Header dashboard menampilkan:</strong> foto anak, kelas, nama, usia, hobi, lalu 3 kartu statistik:</p>
+<table><thead><tr><th style="text-align:left">Kartu</th><th style="text-align:left">Arti</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Evaluasi</strong></td><td style="text-align:left">Jumlah evaluasi anak yang sudah diinput guru/kepala sekolah.</td></tr><tr><td style="text-align:left"><strong>Hadir Hari Ini</strong></td><td style="text-align:left">✓ = Hadir · ! = Sakit (kuning) · ✗ = Izin/Alpa (merah).</td></tr><tr><td style="text-align:left"><strong>Post KBM</strong></td><td style="text-align:left">Jumlah kegiatan KBM yang tampil untuk kelas anak.</td></tr></tbody></table>
+<p>Ikon <strong>💬</strong> di kanan header = jalan pintas ke <strong>Chat Guru</strong>.</p>
+<hr />
+<h2>B. Dashboard Orang Tua (isi dari atas ke bawah)</h2>
+<h3>B.1 📢 Pengumuman &amp; Kegiatan Sekolah</h3>
+<p>Broadcast dari Admin. Label ungu = <em>Pengumuman</em>, label biru = <em>Kegiatan</em>, disertai tanggal. Hanya dibaca (tanpa isian).</p>
+<h3>B.2 💌 Laporan Hari Ini (Perjalanan Belajar Ananda)</h3>
+<p>Kartu terpenting: laporan dari wali kelas. Ikon di judul = <strong>mood anak</strong> (😊 Senang · 😐 Biasa · 😢 Rewel · 🤒 Kurang Sehat).</p>
+<table><thead><tr><th style="text-align:left">Bagian</th><th style="text-align:left">Isi</th></tr></thead><tbody><tr><td style="text-align:left">Badge tanggal</td><td style="text-align:left">Tanggal laporan. Bila hari ini belum ada, yang tampil adalah laporan terakhir.</td></tr><tr><td style="text-align:left">🍚 <strong>Makan &amp; Minum</strong> · 😴 <strong>Tidur Siang</strong> · 🚽 <strong>Toilet</strong> · 🎨 <strong>Kegiatan</strong></td><td style="text-align:left">Catatan singkat per aspek; tanda “—” = guru belum mengisi.</td></tr><tr><td style="text-align:left">Foto kegiatan</td><td style="text-align:left">Foto yang diunggah guru hari itu.</td></tr><tr><td style="text-align:left"><strong>Catatan dari guru</strong></td><td style="text-align:left">Pesan/apresiasi wali kelas untuk Anda.</td></tr><tr><td style="text-align:left"><strong>Respon</strong></td><td style="text-align:left">Emoji + komentar Anda pada laporan tersebut (lihat B.8).</td></tr></tbody></table>
+<h3>B.3 🧭 Menu Cepat (4 tombol bulat)</h3>
+<table><thead><tr><th style="text-align:left">Tombol</th><th style="text-align:left">Menuju</th></tr></thead><tbody><tr><td style="text-align:left">📋 <strong>Rapor</strong></td><td style="text-align:left">Rapor digital &amp; evaluasi anak</td></tr><tr><td style="text-align:left">🏫 <strong>Info Sekolah</strong></td><td style="text-align:left">Kurikulum, prestasi, galeri sekolah</td></tr><tr><td style="text-align:left">💬 <strong>Chat Guru</strong></td><td style="text-align:left">Percakapan dengan wali kelas</td></tr><tr><td style="text-align:left">🖼️ <strong>Galeri</strong></td><td style="text-align:left">Galeri cloud sekolah</td></tr></tbody></table>
+<h3>B.4 📚 Tema Belajar Bulan Ini</h3>
+<p>Menampilkan <strong>tema &amp; sub-tema</strong> kelas anak bulan ini + <strong>3 tujuan pembelajaran</strong> pertama (sumbernya kurikulum yang disusun guru/kepala sekolah).</p>
+<h3>B.5 📸 Buku Kenangan &lt;nama panggilan anak&gt;</h3>
+<p>Gulir foto momen terbaru (maks 6 tampil) + label kategori &amp; tanggal. Tombol <strong>Lihat Semua →</strong> membuka halaman Buku Kenangan. Bila kosong: “Wali kelas akan mengunggah momen kegiatan … di sini.”</p>
+<h3>B.6 🕐 Jadwal Hari Ini</h3>
+<p>Empat kegiatan pertama beserta jamnya (mis. <code>07:30</code> Senam pagi).</p>
+<h3>B.7 🍽️ Menu Snack Pekan Ini</h3>
+<p>Kartu per hari (Sen, Sel, …) berisi menu snack pekan ini.</p>
+<h3>B.8 📘 Aktivitas Belajar Terbaru (feed KBM)</h3>
+<p>Satu kartu per kegiatan: foto utama, label <strong>kelas target</strong>, <strong>tanggal</strong>, judul, deskripsi, dan foto tambahan (bila lebih dari satu).</p>
+<p><strong>Yang bisa Anda lakukan pada setiap kartu:</strong></p>
+<ol>
+<li>Tekan <strong>❤️ n Apresiasi</strong> → menambah/menarik <em>like</em> (ikon jadi merah bila sudah Anda tekan).</li>
+<li>Beri <strong>emoji</strong> dan tulis <strong>komentar</strong> pada kolom di bawah kartu (petunjuk: <em>“Tulis komentar untuk guru pengirim…”</em>) → tekan tombol kirim.</li>
+<li>Komentar Anda tampil di sisi guru ditandai <strong>🆕 respon</strong> sampai guru menandainya sudah dibaca.</li>
+</ol>
+<blockquote>💡 Emoji + komentar juga tersedia pada <strong>Buku Kenangan</strong>, <strong>Laporan Harian</strong>, dan <strong>Galeri</strong>.</blockquote>
+<hr />
+<h2>C. Rapor &amp; Evaluasi (<code>/parent/evaluations</code>)</h2>
+<p>Halaman berjudul <strong>“Rapor Digital &amp; Evaluasi Ananda”</strong> dengan 3 tab:</p>
+<table><thead><tr><th style="text-align:left">Tab</th><th style="text-align:left">Isi</th></tr></thead><tbody><tr><td style="text-align:left"><strong>📋 Rapor Semester</strong></td><td style="text-align:left">Kartu resmi <em>Rapor Perkembangan PAUD</em> (identitas anak, wali kelas, capaian elemen Kurikulum Merdeka, catatan guru).</td></tr><tr><td style="text-align:left"><strong>📊 Berkala (n)</strong></td><td style="text-align:left">Daftar evaluasi berkala + <strong>form motivasi untuk wali kelas</strong>.</td></tr><tr><td style="text-align:left"><strong>📈 Perkembangan</strong></td><td style="text-align:left">Tren skor tiap domain (kiri = paling awal, kanan = terbaru).</td></tr></tbody></table>
+<h3>C.1 Tab Rapor Semester</h3>
+<p>Menampilkan <strong>Rapor Perkembangan</strong> anak: nama anak, label jenjang kelas, judul <strong>“Capaian Elemen Kurikulum Merdeka PAUD”</strong>, nilai per elemen/domain, dan catatan wali kelas. Gunakan tombol cetak pada kartu rapor untuk mencetak/menyimpan PDF (izinkan popup di browser).</p>
+<h3>C.2 Tab Berkala — melihat evaluasi &amp; mengirim motivasi</h3>
+<p>Setiap kartu evaluasi berisi:</p>
+<ul>
+<li>chip <strong>jenis evaluasi</strong> (mis. <em>Evaluasi Mingguan PAUD</em> atau <em>Evaluasi Kepala Sekolah</em>) + <strong>tanggal</strong>,</li>
+<li>kotak <strong>5 domain</strong>: <strong>Agama &amp; Moral · Jati Diri · Literasi &amp; STEAM · Fisik Motorik · Sosial Emosional</strong>, nilainya berwarna (<strong>BSB</strong> hijau · <strong>BSH</strong> biru · <strong>MB</strong> oranye · <strong>BB</strong> merah),</li>
+<li><strong>“Catatan Perilaku &amp; Observasi:”</strong> dari guru,</li>
+<li><strong>“💌 Respon &amp; Motivasi Anda:”</strong> = daftar pesan yang pernah Anda kirim.</li>
+</ul>
+<p><strong>Cara mengirim motivasi/respon:</strong></p>
+<ol>
+<li>Ketik pada kolom <strong>“Tulis motivasi / respon untuk wali kelas...”</strong>.</li>
+<li>Tekan <strong>Kirim</strong>.</li>
+<li>Pesan muncul di kotak hijau pada kartu evaluasi dan <strong>langsung diterima wali kelas</strong> (di sisi guru muncul di kartu <em>Respon &amp; Motivasi dari Orang Tua</em> dengan tombol <strong>Tandai Dibaca</strong>).</li>
+</ol>
+<table><thead><tr><th style="text-align:left">Isian</th><th style="text-align:left">Wajib</th><th style="text-align:left">Fungsi &amp; keterangan</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Kolom motivasi / respon</strong></td><td style="text-align:left">✅</td><td style="text-align:left">Pesan apresiasi/pertanyaan untuk wali kelas terkait evaluasi tersebut. Tombol <strong>Kirim</strong> tidak bekerja bila kolom kosong.</td></tr></tbody></table>
+<h3>C.3 Tab Perkembangan</h3>
+<ul>
+<li>Judul <strong>“Tren Kemampuan &lt;nama panggilan&gt;”</strong> (kiri → kanan: dari awal hingga terbaru); tiap domain menampilkan chip riwayat nilai + label <strong>Terbaru:</strong>.</li>
+<li>Keterangan: <strong>BSB</strong> Berkembang Sangat Baik · <strong>BSH</strong> Berkembang Sesuai Harapan · <strong>MB</strong> Mulai Berkembang · <strong>BB</strong> Belum Berkembang.</li>
+<li>Bila belum ada data: “Belum ada data evaluasi untuk melihat tren perkembangan.”</li>
+</ul>
+<hr />
+<h2>D. Buku Kenangan Ananda (<code>/parent/documentation</code>)</h2>
+<p>Halaman berjudul <strong>“📸 Buku Kenangan Ananda”</strong>, subjudul menunjukkan <code>Momen kegiatan &lt;nama anak&gt; di &lt;kelas&gt; — n kenangan tercatat</code>.</p>
+<p><strong>Langkah</strong></p>
+<ol>
+<li>Tekan tombol bawah <strong>Kenangan</strong> (atau tombol <strong>Lihat Semua →</strong> di dashboard).</li>
+<li>Saring dengan chip kategori: <strong>Semua · KBM · Prestasi · Peristiwa</strong> (warna label: KBM ungu, Prestasi hijau, Peristiwa oranye).</li>
+<li>Klik foto → terbuka <strong>detail</strong> berisi foto besar, badge <code>KATEGORI • TANGGAL</code>, keterangan, dan <strong>kolom komentar/emoji</strong>.</li>
+<li>Tutup dengan tombol <strong>Tutup</strong> atau klik area gelap di luar kartu.</li>
+</ol>
+<table><thead><tr><th style="text-align:left">Bagian</th><th style="text-align:left">Keterangan</th></tr></thead><tbody><tr><td style="text-align:left">Grid foto</td><td style="text-align:left">2 kolom; tiap kartu menampilkan foto, label kategori, keterangan, serta <strong>tanggal • nama guru</strong> pengunggah.</td></tr><tr><td style="text-align:left">Bila kosong</td><td style="text-align:left">“Belum ada dokumentasi … untuk ananda. Wali kelas akan mengunggah momen kegiatan di sini.”</td></tr><tr><td style="text-align:left">Komentar</td><td style="text-align:left">Anda dapat memberi emoji dan komentar untuk momen tersebut; guru dapat membacanya.</td></tr></tbody></table>
+<hr />
+<h2>E. Info Sekolah (<code>/parent/school-info</code>)</h2>
+<p>Halaman berjudul <strong>“Info &amp; Galeri KB-TK”</strong> dengan 3 chip tab di header:</p>
+<table><thead><tr><th style="text-align:left">Tab</th><th style="text-align:left">Isi</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Kurikulum 1 Tahun</strong></td><td style="text-align:left">Daftar tema pembelajaran setahun (per kelas &amp; semester)</td></tr><tr><td style="text-align:left"><strong>Prestasi (n)</strong></td><td style="text-align:left">Daftar prestasi sekolah/anak</td></tr><tr><td style="text-align:left"><strong>Galeri (n)</strong></td><td style="text-align:left">Galeri foto sekolah</td></tr></tbody></table>
+<h3>E.1 Tab Kurikulum 1 Tahun</h3>
+<p>Setiap kartu menampilkan badge <code>Kelas • Semester • Bulan &lt;bulan&gt;</code>, lalu <strong>Tema: &lt;tema&gt;</strong>, <strong>Sub-Tema: &lt;sub-tema&gt;</strong>, dan daftar bertanda ✓ <strong>“Tujuan &amp; Target Pembelajaran:”</strong>. Berguna untuk melihat rencana belajar anak sepanjang tahun (tanpa isian).</p>
+<h3>E.2 Tab Prestasi</h3>
+<p>Kartu berisi <strong>foto piala/penghargaan</strong>, badge <code>KATEGORI • TANGGAL</code>, <strong>judul prestasi</strong>, <strong>“Peraih: &lt;nama&gt;”</strong>, deskripsi, serta kolom <strong>komentar/emoji</strong> (beri selamat pada prestasi tersebut).</p>
+<h3>E.3 Tab Galeri</h3>
+<p>Galeri foto sekolah (fasilitas, kegiatan, event, prestasi). Klik item untuk melihat detail dan memberi <strong>komentar/emoji</strong>.</p>
+<hr />
+<h2>F. Chat dengan Guru (<code>/messages</code>)</h2>
+<ol>
+<li>Menu bawah → <strong>Chat</strong> (atau tombol <strong>💬 Chat Guru</strong> / ikon 💬 di header).</li>
+<li>Daftar percakapan menampilkan <strong>nama wali kelas</strong> (dari sisi orang tua). Cari dengan kotak <strong>🔍 Cari percakapan nama guru/orang tua…</strong>.</li>
+<li>Klik percakapan → halaman chat; subjudul menampilkan <strong>“Konsultasi • Ananda &lt;nama anak&gt;”</strong> dan pesan Anda tampil di sisi kanan (ungu).</li>
+<li>Tulis pesan di kolom bawah → kirim.</li>
+<li>Angka pada menu Chat = jumlah pesan belum dibaca.</li>
+</ol>
+<blockquote>💡 Etika singkat: gunakan chat untuk hal personal/cepat, gunakan <strong>motivasi di halaman Rapor</strong> untuk apresiasi hasil belajar, dan <strong>komentar pada postingan</strong> untuk hal yang relevan dengan kegiatan tersebut.</blockquote>
+<hr />
+<h2>G. Galeri Sekolah (<code>/gallery</code>)</h2>
+<p>Galeri cloud sekolah versi penuh: saring dengan chip kategori (<strong>Semua · Fasilitas · KBM · Event · Prestasi</strong>), klik kartu untuk detail + <strong>emoji &amp; komentar</strong>.</p>
+<hr />
+<h2>✅ Rutinitas orang tua</h2>
+<table><thead><tr><th style="text-align:left">Waktu</th><th style="text-align:left">Kegiatan</th></tr></thead><tbody><tr><td style="text-align:left">Setiap hari (siang/sore)</td><td style="text-align:left">Buka dashboard → baca <strong>Laporan Hari Ini</strong>, lihat foto, beri emoji/komentar</td></tr><tr><td style="text-align:left">Mingguan</td><td style="text-align:left">Lihat <strong>feed KBM</strong> &amp; beri <strong>❤️ Apresiasi</strong>; cek <strong>Tema Belajar Bulan Ini</strong> untuk mengajak anak bercerita di rumah</td></tr><tr><td style="text-align:left">Bulanan</td><td style="text-align:left">Buka <strong>Rapor → tab Berkala</strong>, baca evaluasi &amp; kirim <strong>motivasi untuk wali kelas</strong></td></tr><tr><td style="text-align:left">Akhir semester</td><td style="text-align:left">Buka <strong>Rapor Semester</strong>, cetak/simpan PDF rapor, diskusikan dengan wali kelas via <strong>Chat</strong></td></tr><tr><td style="text-align:left">Kapan saja</td><td style="text-align:left">Cek <strong>Buku Kenangan Ananda</strong>, <strong>Info Sekolah</strong>, <strong>Galeri</strong></td></tr></tbody></table>
+<h2>🆘 Troubleshooting orang tua</h2>
+<table><thead><tr><th style="text-align:left">Gejala</th><th style="text-align:left">Solusi</th></tr></thead><tbody><tr><td style="text-align:left">Laporan/foto tidak muncul</td><td style="text-align:left">Pastikan <strong>anak yang benar</strong> terpilih di navbar; kadang laporan belum diisi wali kelas hari itu (akan tampil laporan terakhir).</td></tr><tr><td style="text-align:left">Foto tampil sebagai gambar abu-abu</td><td style="text-align:left">Foto belum berhasil diunggah ke cloud (koneksi guru bermasalah) — teks laporan tetap tampil.</td></tr><tr><td style="text-align:left">Komentar/motivasi tidak terkirim</td><td style="text-align:left">Pastikan kolom tidak kosong; cek koneksi internet.</td></tr><tr><td style="text-align:left">Data anak tidak tampil sama sekali</td><td style="text-align:left">Lapor Admin: akun orang tua mungkin belum <strong>ditautkan</strong> ke data anak.</td></tr><tr><td style="text-align:left">Rapor belum muncul</td><td style="text-align:left">Rapor semester diisi setelah guru menyimpan <strong>Evaluasi &amp; Rapor Siswa</strong>.</td></tr><tr><td style="text-align:left">Halaman lambat saat banyak foto</td><td style="text-align:left">Wajar pada jaringan lambat; foto sudah dikompresi otomatis agar hemat kuota.</td></tr></tbody></table>
+</body></html>

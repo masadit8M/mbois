@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8" />
+<title>👩‍🏫 PANDUAN GURU / WALI KELAS — MBOIS</title>
+<style>
+  @page { size: A4; margin: 14mm 12mm 16mm 12mm; }
+  * { box-sizing: border-box; }
+  body { font-family: 'Segoe UI', 'Segoe UI Emoji', 'Noto Color Emoji', Arial, sans-serif;
+         font-size: 10.5pt; line-height: 1.55; color: #1e1b4b; margin: 0; }
+  .cover { border-bottom: 3px solid #7B2FBE; padding-bottom: 8px; margin-bottom: 14px; }
+  .cover .brand { font-size: 9pt; font-weight: 700; letter-spacing: .08em;
+                  text-transform: uppercase; color: #7B2FBE; }
+  .cover h1 { font-size: 17pt; margin: 4px 0 2px; }
+  .cover .meta { font-size: 8.5pt; color: #64748b; }
+  h1 { font-size: 15pt; margin: 18px 0 6px; color: #7B2FBE; }
+  h2 { font-size: 12.5pt; margin: 16px 0 6px; color: #1e1b4b;
+       border-left: 4px solid #EE43A6; padding-left: 8px; }
+  h3 { font-size: 11pt; margin: 13px 0 4px; color: #1e1b4b; }
+  h4, h5, h6 { font-size: 10.5pt; margin: 10px 0 4px; }
+  h1, h2, h3, h4 { page-break-after: avoid; }
+  p { margin: 5px 0; }
+  ul, ol { margin: 5px 0 5px 18px; padding: 0; }
+  li { margin: 2px 0; }
+  hr { border: 0; border-top: 1px solid #e2e0ed; margin: 12px 0; }
+  blockquote { margin: 8px 0; padding: 7px 10px; background: #faf5ff;
+               border-left: 4px solid #a855f7; border-radius: 6px; }
+  code { background: #f1f0f9; padding: 1px 4px; border-radius: 4px;
+         font-family: Consolas, 'Courier New', monospace; font-size: 9pt; }
+  pre.code { background: #f8f7fc; border: 1px solid #e2e0ed; border-radius: 6px;
+             padding: 8px 10px; white-space: pre-wrap; word-break: break-word; }
+  pre.code code { background: none; padding: 0; font-size: 9pt; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 9pt;
+          page-break-inside: auto; }
+  th, td { border: 1px solid #d8d5e6; padding: 4px 6px; vertical-align: top;
+           word-break: break-word; }
+  th { background: #ede9f8; font-weight: 700; }
+  tr { page-break-inside: avoid; }
+  thead { display: table-header-group; }
+  a { color: #7B2FBE; text-decoration: none; }
+</style></head>
+<body>
+  <div class="cover">
+    <div class="brand">MBOIS - Manajemen Belajar &amp; Operasional Interaktif Sekolah</div>
+    <h1>👩‍🏫 PANDUAN GURU / WALI KELAS — MBOIS</h1>
+    <div class="meta">Berkas sumber: tutorial/01-PANDUAN-GURU.md &middot; Dicetak: 11 Oktober 2026</div>
+  </div>
+  <h1>👩‍🏫 PANDUAN GURU / WALI KELAS — MBOIS</h1>
+<blockquote>Semua langkah di bawah memakai akun <strong>Guru</strong>. Dashboard guru: <code>http://localhost:5173/teacher/dashboard</code><br />Lihat juga: <code>00-INDEX.md</code> (login, istilah, catatan umum) dan <code>06-STATUS-FITUR.md</code> (audit tambah/edit/hapus).<br /><br />🆕 <strong>Pembaruan:</strong> banyak data kini punya tombol <strong>Hapus/Koreksi</strong> — KBM (<strong>🗑️</strong> di kartu),<br />Buku Kenangan &amp; Laporan Harian (di <strong>Halaman Ananda</strong>), Program Kurikulum (<strong>Ubah/Hapus</strong>),<br />Evaluasi &amp; Rapor (<strong>Riwayat Evaluasi &amp; Rapor → 🗑️</strong>), dan komentar sendiri (<strong>🗑️</strong> di panel respon).<br />Agar penghapusan ikut tersimpan di cloud, jalankan <code>supabase_patch_blok14_kelola_konten.sql</code> (sekali saja).</blockquote>
+<h2>Daftar isi</h2>
+<table><thead><tr><th style="text-align:left">Kode</th><th style="text-align:left">Fitur</th><th style="text-align:left">Halaman</th></tr></thead><tbody><tr><td style="text-align:left">A</td><td style="text-align:left">Dashboard &amp; Presensi Siswa</td><td style="text-align:left"><code>/teacher/dashboard</code></td></tr><tr><td style="text-align:left">B</td><td style="text-align:left">Upload Kegiatan KBM (+foto)</td><td style="text-align:left">modal di dashboard</td></tr><tr><td style="text-align:left">C</td><td style="text-align:left">Laporan Harian + Foto</td><td style="text-align:left">modal di dashboard</td></tr><tr><td style="text-align:left">D</td><td style="text-align:left">Buku Kenangan (dokumentasi per anak)</td><td style="text-align:left">modal di dashboard</td></tr><tr><td style="text-align:left">E</td><td style="text-align:left">Halaman Ananda (per anak)</td><td style="text-align:left"><code>/teacher/child/:id</code></td></tr><tr><td style="text-align:left">F</td><td style="text-align:left">Perencanaan: Bank CP/TP · RPPH · P5</td><td style="text-align:left"><code>/teacher/planning</code></td></tr><tr><td style="text-align:left">G</td><td style="text-align:left">Asesmen Harian &amp; Draft e-Rapor</td><td style="text-align:left"><code>/teacher/assessment</code></td></tr><tr><td style="text-align:left">H</td><td style="text-align:left">Jurnal Mengajar &amp; Jam Kerja</td><td style="text-align:left"><code>/teacher/journal</code></td></tr><tr><td style="text-align:left">I</td><td style="text-align:left">Program Kurikulum 1 Tahun</td><td style="text-align:left"><code>/teacher/curriculum</code></td></tr><tr><td style="text-align:left">J</td><td style="text-align:left">Evaluasi &amp; Rapor Siswa</td><td style="text-align:left"><code>/teacher/evaluations</code></td></tr><tr><td style="text-align:left">K</td><td style="text-align:left">Chat dengan Orang Tua</td><td style="text-align:left"><code>/messages</code> → <code>/chat/:id</code></td></tr><tr><td style="text-align:left">L</td><td style="text-align:left">Galeri Cloud Sekolah</td><td style="text-align:left"><code>/gallery</code></td></tr></tbody></table>
+<hr />
+<h2>A. Dashboard &amp; Presensi Siswa</h2>
+<p><strong>Langkah</strong></p>
+<ol>
+<li>Login sebagai Guru → otomatis masuk Dashboard.</li>
+<li>Di bagian atas terlihat: sapaan, tanggal, kartu statistik (<strong>Siswa</strong>, <strong>Hadir Hari Ini</strong>, <strong>Post KBM</strong>).</li>
+<li>Kartu <strong>📢 Pengumuman &amp; Kegiatan Sekolah</strong> = broadcast dari Admin (hanya baca).</li>
+<li>Kartu <strong>📋 Tugas &amp; Checklist dari Kepala Sekolah</strong> = tugas untuk Anda; tekan tombol <strong>⏳ Belum / 🔧 Proses / ✅ Selesai</strong> untuk memperbarui status (Kepsek melihatnya langsung).</li>
+<li>Kartu <strong>🎓 Program &amp; Arahan Kepala Sekolah</strong> = Prota &amp; adaptasi kurikulum (tombol <strong>📎</strong> bila ada lampiran).</li>
+<li><strong>Menu Cepat</strong> (9 tombol): Upload KBM · Laporan Harian · Buku Kenangan · Perencanaan · Asesmen · Jurnal &amp; Jam · Kurikulum · Evaluasi · Galeri.</li>
+<li><strong>Presensi Siswa — Hari Ini</strong>: setiap anak punya tombol pilihan status.</li>
+</ol>
+<h3>Keterangan pilihan presensi</h3>
+<table><thead><tr><th style="text-align:left">Pilihan</th><th style="text-align:left">Keterangan</th></tr></thead><tbody><tr><td style="text-align:left">✓ <strong>Hadir</strong></td><td style="text-align:left">Status bawaan (jika belum diubah, anak dianggap Hadir). Pilih ini untuk menegaskan kehadiran.</td></tr><tr><td style="text-align:left">🤒 <strong>Sakit</strong></td><td style="text-align:left">Anak tidak masuk karena sakit → muncul di dashboard orang tua.</td></tr><tr><td style="text-align:left">📝 <strong>Izin</strong></td><td style="text-align:left">Anak tidak masuk karena izin (acara keluarga, dll).</td></tr><tr><td style="text-align:left">✗ <strong>Alpa</strong></td><td style="text-align:left">Tanpa keterangan.</td></tr><tr><td style="text-align:left">Foto + <strong>nama anak</strong> (bisa diklik)</td><td style="text-align:left">Membuka <strong>Halaman Ananda</strong> (kirim laporan/buku kenangan atas nama anak itu).</td></tr><tr><td style="text-align:left">Tombol <strong>📷 Kirim</strong></td><td style="text-align:left">Jalan pintas ke Halaman Ananda anak tersebut.</td></tr></tbody></table>
+<blockquote>💡 Presensi hari ini juga dipakai Kepala Sekolah untuk memantau <strong>ketepatan jadwal</strong> kelas Anda. Isi setiap hari sebelum pulang.</blockquote>
+<hr />
+<h2>B. Upload Kegiatan KBM (Kegiatan Belajar Mengajar)</h2>
+<p>Postingan ini tampil di <strong>feed "Aktivitas Belajar Terbaru"</strong> pada dashboard orang tua (kelas yang dipilih) dan bisa diberi <strong>emoji + komentar + like</strong>.</p>
+<p><strong>Langkah</strong></p>
+<ol>
+<li>Menu Cepat → <strong>📸 Upload KBM</strong>.</li>
+<li>Isi form → tekan <strong>Publikasikan KBM</strong> (tombol berubah <em>“Mengunggah foto…”</em> saat mengirim).</li>
+</ol>
+<table><thead><tr><th style="text-align:left">Isian</th><th style="text-align:left">Wajib</th><th style="text-align:left">Fungsi &amp; keterangan</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Judul Aktivitas KBM</strong></td><td style="text-align:left">✅</td><td style="text-align:left">Nama kegiatan, mis. “Eksperimen Pencampuran Warna”. Muncul sebagai judul kartu di feed orang tua.</td></tr><tr><td style="text-align:left"><strong>Kelas Target</strong></td><td style="text-align:left">–</td><td style="text-align:left">Pilih kelas penerima; <strong>“Semua Kelas (Cabang)”</strong> = tampil untuk seluruh orang tua cabang.</td></tr><tr><td style="text-align:left"><strong>Deskripsi Kegiatan</strong></td><td style="text-align:left">✅</td><td style="text-align:left">Penjelasan alur pembelajaran &amp; antusiasme anak.</td></tr><tr><td style="text-align:left"><strong>Foto / Video Kegiatan</strong> (maks 5)</td><td style="text-align:left">–</td><td style="text-align:left">Tombol <strong>📷 Ambil Foto</strong> (buka kamera HP) atau <strong>🖼️ Pilih dari Galeri</strong>. Foto dikompresi otomatis. Bila kosong → muncul placeholder “Belum ada foto”.</td></tr></tbody></table>
+<p><strong>Setelah terbit (di dashboard guru)</strong></p>
+<ul>
+<li>Kartu KBM menampilkan badge <strong>🔔 n respon</strong> bila ada emoji/komentar orang tua yang belum dibaca → tekan badge untuk menandai <strong>sudah dibaca</strong>.</li>
+<li>Di bawah kartu ada panel <strong>Respon Orang Tua</strong> (emoji ❤️👍👏😍🎉 + komentar). Anda juga bisa ikut berkomentar.</li>
+</ul>
+<blockquote>⚠️ Belum ada tombol hapus untuk postingan KBM.</blockquote>
+<hr />
+<h2>C. Laporan Harian + Foto (💌)</h2>
+<p>Laporan per anak per hari — otomatis tampil pada kartu <strong>“Laporan Hari Ini”</strong> di dashboard orang tua anak tersebut.</p>
+<p><strong>Langkah</strong></p>
+<ol>
+<li>Menu Cepat → <strong>💌 Laporan Harian</strong>.</li>
+<li>Pilih anak &amp; isi form → <strong>Kirim Laporan</strong>.</li>
+<li>Bila anak yang sama sudah dilaporkan di tanggal yang sama, laporan lama <strong>tertimpa</strong> (bukan menumpuk).</li>
+</ol>
+<table><thead><tr><th style="text-align:left">Isian</th><th style="text-align:left">Wajib</th><th style="text-align:left">Fungsi &amp; keterangan</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Pilih Ananda</strong></td><td style="text-align:left">✅</td><td style="text-align:left">Anak yang dilaporkan (hanya anak kelas Anda).</td></tr><tr><td style="text-align:left"><strong>Mood Hari Ini</strong></td><td style="text-align:left">–</td><td style="text-align:left">😊 Senang · 😐 Biasa · 😢 Rewel · 🤒 Kurang Sehat. Muncul sebagai ikon di dashboard orang tua.</td></tr><tr><td style="text-align:left"><strong>Makan &amp; Minum</strong></td><td style="text-align:left">–</td><td style="text-align:left">Catatan makan, mis. “Makan siang habis, lahap!”</td></tr><tr><td style="text-align:left"><strong>Tidur Siang</strong></td><td style="text-align:left">–</td><td style="text-align:left">Durasi/kualitas tidur siang.</td></tr><tr><td style="text-align:left"><strong>Toilet</strong></td><td style="text-align:left">–</td><td style="text-align:left">Catatan toilet (mandiri, dibantu, dll).</td></tr><tr><td style="text-align:left"><strong>Kegiatan Hari Ini</strong></td><td style="text-align:left">–</td><td style="text-align:left">Ringkasan kegiatan, mis. “Sentra balok &amp; senam pagi”.</td></tr><tr><td style="text-align:left"><strong>Catatan untuk Orang Tua</strong></td><td style="text-align:left">–</td><td style="text-align:left">Pesan/apresiasi personal (dibaca orang tua).</td></tr><tr><td style="text-align:left"><strong>Foto Kegiatan Hari Ini</strong> (1)</td><td style="text-align:left">–</td><td style="text-align:left">Kamera/galeri. Foto tampil di kartu laporan orang tua + bisa diberi emoji/komentar.</td></tr></tbody></table>
+<hr />
+<h2>D. Buku Kenangan (📔 Dokumentasi per anak)</h2>
+<p>Menyimpan foto momen anak ke menu <strong>“Buku Kenangan Ananda”</strong> di dashboard orang tua.</p>
+<p><strong>Langkah</strong></p>
+<ol>
+<li>Menu Cepat → <strong>📔 Buku Kenangan</strong>.</li>
+<li>Pilih ananda (boleh beberapa) → pilih kategori → ambil/pilih foto → tulis keterangan → <strong>Kirim ke Buku Kenangan</strong>.</li>
+</ol>
+<table><thead><tr><th style="text-align:left">Isian</th><th style="text-align:left">Wajib</th><th style="text-align:left">Fungsi &amp; keterangan</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Pilih Ananda (bisa lebih dari satu)</strong></td><td style="text-align:left">✅</td><td style="text-align:left">Anak-anak yang muncul di Buku Kenangan mereka masing-masing. Tekan chip nama untuk memilih (tanda ✓).</td></tr><tr><td style="text-align:left"><strong>Kategori</strong></td><td style="text-align:left">–</td><td style="text-align:left"><code>KBM</code> (kegiatan belajar) · <code>Prestasi Anak</code> · <code>Peristiwa / Event</code> → dipakai filter di halaman orang tua.</td></tr><tr><td style="text-align:left"><strong>Foto Momen</strong> (1)</td><td style="text-align:left">–</td><td style="text-align:left">Kamera/galeri; dikompresi otomatis.</td></tr><tr><td style="text-align:left"><strong>Keterangan Singkat</strong></td><td style="text-align:left">–</td><td style="text-align:left">Judul/narasi foto, mis. “Ananda antusias menyusun balok warna…”.</td></tr></tbody></table>
+<hr />
+<h2>E. Halaman Ananda (semua kiriman atas nama 1 anak)</h2>
+<p><strong>Cara masuk:</strong> Dashboard → kartu <strong>Presensi Siswa</strong> → klik <strong>foto/nama anak</strong> atau tombol <strong>📷 Kirim</strong>.<br />Alamat: <code>/teacher/child/:childId</code> (diisi otomatis saat Anda mengklik nama anak)</p>
+<p><strong>Isi halaman &amp; fungsi</strong></p>
+<table><thead><tr><th style="text-align:left">Bagian</th><th style="text-align:left">Fungsi</th></tr></thead><tbody><tr><td style="text-align:left"><strong>💌 Laporan Harian — &lt;nama anak&gt;</strong></td><td style="text-align:left">Form laporan harian + foto (sama seperti bagian C) khusus anak ini.</td></tr><tr><td style="text-align:left"><strong>📔 Buku Kenangan — &lt;nama anak&gt;</strong></td><td style="text-align:left">Kirim foto momen atas nama anak ini; di bawah judul tertulis <strong>nama orang tua penerima</strong> (atau ⚠️ peringatan bila anak belum ditautkan ke akun ortu).</td></tr><tr><td style="text-align:left"><strong>📋 Riwayat Laporan Harian</strong></td><td style="text-align:left">Daftar laporan terakhir + foto + panel <strong>Respon Orang Tua</strong>; tombol <strong>🔔 respon ortu baru</strong> untuk menandai sudah dibaca.</td></tr><tr><td style="text-align:left"><strong>💬 Respon &amp; Motivasi Orang Tua</strong></td><td style="text-align:left">Pesan/motivasi yang dikirim orang tua dari halaman Rapor. Tekan <strong>Tandai Dibaca</strong>.</td></tr><tr><td style="text-align:left"><strong>Kartu Rapor</strong> (StudentReportCard)</td><td style="text-align:left">Ringkasan rapor semester anak (baca saja).</td></tr></tbody></table>
+<blockquote>✅ Praktis: cukup klik nama anak, lalu semua yang Anda input &amp; lampirkan <strong>otomatis terkirim ke dashboard orang tua anak tersebut</strong>.</blockquote>
+<hr />
+<h2>F. Perencanaan Pembelajaran (<code>/teacher/planning</code>)</h2>
+<p>Ada <strong>3 tab</strong>: <strong>Bank CP/TP</strong> · <strong>RPPH / Modul Ajar</strong> · <strong>P5 &amp; Kearifan Lokal</strong>.</p>
+<h3>F.1 Tab <strong>Bank CP / TP</strong></h3>
+<p>Bank data Capaian Pembelajaran &amp; Tujuan Pembelajaran (dipakai saat menyusun RPPH).</p>
+<p><strong>Langkah singkat</strong></p>
+<ol>
+<li>Filter <strong>usia</strong> (KB/TK-A/TK-B) dan <strong>semester</strong> bila perlu.</li>
+<li><strong>Menambah elemen CP baru</strong>: tekan <strong>➕ Elemen CP</strong> → isi → <strong>Simpan Elemen</strong>.</li>
+<li><strong>Menambah TP</strong>: isi kolom <em>“Rumusan TP baru…”</em> pada kartu elemen → pilih usia &amp; semester → tekan tombol <strong>➕</strong>.</li>
+<li><strong>Menghapus</strong>: ikon 🗑️ pada TP atau pada judul elemen.</li>
+<li><strong>Cetak ATP</strong>: tekan <strong>🖨️ Cetak ATP</strong> → terbuka jendela cetak (siap dilampirkan ke KOSP).</li>
+</ol>
+<table><thead><tr><th style="text-align:left">Isian</th><th style="text-align:left">Wajib</th><th style="text-align:left">Fungsi &amp; keterangan</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Kode</strong></td><td style="text-align:left">–</td><td style="text-align:left">Singkatan elemen, mis. <code>NABP</code>, <code>JD</code>, <code>LS</code> (tampil sebagai badge warna).</td></tr><tr><td style="text-align:left"><strong>Nama elemen CP</strong></td><td style="text-align:left">✅</td><td style="text-align:left">Nama elemen, mis. “Nilai Agama dan Budi Pekerti”.</td></tr><tr><td style="text-align:left"><strong>Teks Capaian Pembelajaran (CP)</strong></td><td style="text-align:left">–</td><td style="text-align:left">Uraian resmi CP (boleh disalin dari dokumen Kemdikbudristek).</td></tr><tr><td style="text-align:left">🎨 Pemilih warna</td><td style="text-align:left">–</td><td style="text-align:left">Warna badge/penanda elemen.</td></tr><tr><td style="text-align:left"><strong>Rumusan TP baru</strong></td><td style="text-align:left">✅</td><td style="text-align:left">Kalimat tujuan pembelajaran yang terukur &amp; bisa diamati.</td></tr><tr><td style="text-align:left"><strong>Usia (KB/TK-A/TK-B)</strong></td><td style="text-align:left">–</td><td style="text-align:left">Sasaran usia TP tersebut.</td></tr><tr><td style="text-align:left"><strong>S1 / S2</strong></td><td style="text-align:left">–</td><td style="text-align:left">Semester pemakaian TP (untuk penyusunan ATP).</td></tr></tbody></table>
+<h3>F.2 Tab <strong>RPPH / Modul Ajar</strong> (Builder 4 langkah)</h3>
+<p><strong>Langkah</strong></p>
+<ol>
+<li>Pilih <strong>📅 Harian (RPPH)</strong> atau <strong>🗓️ Mingguan (RPPM)</strong>.</li>
+<li>Isi <strong>Tanggal</strong> (harian) atau <strong>Awal Minggu</strong> (mingguan) + <strong>Kelas</strong> + <strong>Tema</strong> (wajib) + <strong>Sub-tema</strong>.</li>
+<li><strong>Langkah 1</strong> → klik chip <strong>Elemen CP</strong> yang relevan.</li>
+<li><strong>Langkah 2</strong> → centang <strong>TP</strong> dari elemen yang dipilih.</li>
+<li><strong>Langkah 3</strong> → klik <strong>tema P5</strong> yang diangkat (opsional) → centang <strong>Dimensi Profil Pelajar Pancasila</strong> (ada saran otomatis dari tema).</li>
+<li><strong>Langkah 4</strong> → tulis <strong>Pembuka / Inti / Penutup</strong>, <strong>Media/Sumber Belajar</strong>, dan <strong>Rencana Asesmen</strong>.</li>
+<li>Simpan dengan <strong>📝 Simpan Draft</strong> atau <strong>✅ Tandai FINAL</strong> (FINAL = siap disupervisi Kepala Sekolah &amp; dihitung di KPI).</li>
+<li>Pada daftar RPPH: <strong>🖨️ Cetak</strong> · <strong>✏️ Edit</strong> · <strong>✅ Tandai FINAL</strong> · 🗑️ hapus. Filter daftar: <em>RPPH saya / Kelas terpilih / Semua cabang</em>.</li>
+</ol>
+<table><thead><tr><th style="text-align:left">Isian</th><th style="text-align:left">Wajib</th><th style="text-align:left">Fungsi &amp; keterangan</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Jenis Harian/Mingguan</strong></td><td style="text-align:left">✅</td><td style="text-align:left">Menentukan form tanggal atau awal minggu, dan judul cetak (RPPH vs RPPM).</td></tr><tr><td style="text-align:left"><strong>Tanggal / Awal Minggu</strong></td><td style="text-align:left">–</td><td style="text-align:left">Penanda hari/minggu pelaksanaan (dipakai KPI “RPPH minggu ini”).</td></tr><tr><td style="text-align:left"><strong>Kelas</strong></td><td style="text-align:left">–</td><td style="text-align:left"><code>— Semua kelas —</code> bila berlaku umum.</td></tr><tr><td style="text-align:left"><strong>Tema</strong></td><td style="text-align:left">✅</td><td style="text-align:left">Tema besar pembelajaran.</td></tr><tr><td style="text-align:left"><strong>Sub-tema</strong></td><td style="text-align:left">–</td><td style="text-align:left">Turunan tema yang lebih spesifik.</td></tr><tr><td style="text-align:left"><strong>Elemen CP &amp; TP</strong></td><td style="text-align:left">–</td><td style="text-align:left">Bukti bahwa RPPH mengacu Kurikulum Merdeka (dipakai pada cetak ATP/RPPH).</td></tr><tr><td style="text-align:left"><strong>Tema P5 + Dimensi</strong></td><td style="text-align:left">–</td><td style="text-align:left">Menunjukkan integrasi P5/kearifan lokal (nilai plus saat supervisi/pengawasan).</td></tr><tr><td style="text-align:left"><strong>Pembuka / Inti / Penutup</strong></td><td style="text-align:left">–</td><td style="text-align:left">Langkah kegiatan. Cetak RPPH menampilkan ketiganya dalam tabel.</td></tr><tr><td style="text-align:left"><strong>Media / Sumber Belajar</strong></td><td style="text-align:left">–</td><td style="text-align:left">Alat &amp; bahan (loose parts, buku, dll).</td></tr><tr><td style="text-align:left"><strong>Rencana Asesmen</strong></td><td style="text-align:left">–</td><td style="text-align:left">Instrumen yang akan dipakai (ceklis/anekdot/hasil karya/foto berseri).</td></tr></tbody></table>
+<h3>F.3 Tab <strong>P5 &amp; Kearifan Lokal</strong></h3>
+<ol>
+<li>Tekan <strong>➕ Tema P5</strong> → isi formulir → <strong>Simpan Tema</strong>.</li>
+<li>Setiap kartu tema menampilkan <strong>jumlah RPPH yang memakainya</strong> → indikator seberapa sering tema diangkat.</li>
+<li>🗑️ untuk menghapus tema.</li>
+</ol>
+<table><thead><tr><th style="text-align:left">Isian</th><th style="text-align:left">Wajib</th><th style="text-align:left">Fungsi &amp; keterangan</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Judul tema P5</strong></td><td style="text-align:left">✅</td><td style="text-align:left">Nama projek, mis. “Membatik Ciprat Kampung Warna”.</td></tr><tr><td style="text-align:left"><strong>Lokasi / konteks</strong></td><td style="text-align:left">–</td><td style="text-align:left">Konteks lokal (mis. Kampung Warna Jodipan) — memperkuat karakteristik daerah pada KOSP.</td></tr><tr><td style="text-align:left"><strong>Deskripsi kegiatan projek</strong></td><td style="text-align:left">–</td><td style="text-align:left">Ringkasan aktivitas anak.</td></tr><tr><td style="text-align:left"><strong>Dimensi Profil Pelajar Pancasila</strong></td><td style="text-align:left">–</td><td style="text-align:left">Pilih satu/lebih dari 6 dimensi (saran otomatis muncul di tab RPPH).</td></tr><tr><td style="text-align:left">🎨 Pemilih warna</td><td style="text-align:left">–</td><td style="text-align:left">Warna chip tema di RPPH.</td></tr></tbody></table>
+<hr />
+<h2>G. Asesmen Harian &amp; Draft e-Rapor (<code>/teacher/assessment</code>)</h2>
+<p><strong>3 tab</strong>: <em>Input Asesmen</em> · <em>Riwayat</em> · <em>Draft e-Rapor</em>.</p>
+<h3>G.1 Tab <strong>Input Asesmen</strong> (4 asesmen wajib PAUD)</h3>
+<p><strong>Langkah</strong></p>
+<ol>
+<li>Pilih <strong>Ananda</strong> + <strong>Tanggal</strong>.</li>
+<li>Pilih <strong>jenis asesmen</strong> (4 kartu): 📝 <strong>Catatan Anekdot</strong> · ✅ <strong>Lembar Ceklis</strong> · 🎨 <strong>Hasil Karya</strong> · 📸 <strong>Foto Berseri</strong>.</li>
+<li>(Opsional) klik chip <strong>Elemen CP</strong> → centang <strong>TP</strong>; untuk <strong>Lembar Ceklis</strong>, pilih <strong>skala BB/MB/BSH/BSB</strong> tiap indikator.</li>
+<li>Tulis narasi → (khusus Hasil Karya / Foto Berseri) lampirkan foto → <strong>Simpan &lt;jenis asesmen&gt;</strong>.</li>
+<li>Tekan <strong>Bersihkan</strong> untuk mengosongkan form tanpa menyimpan.</li>
+</ol>
+<table><thead><tr><th style="text-align:left">Isian</th><th style="text-align:left">Wajib</th><th style="text-align:left">Fungsi &amp; keterangan</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Ananda</strong></td><td style="text-align:left">✅</td><td style="text-align:left">Anak yang dinilai (hanya kelas Anda).</td></tr><tr><td style="text-align:left"><strong>Tanggal</strong></td><td style="text-align:left">–</td><td style="text-align:left">Tanggal asesmen (default hari ini) — dipakai saat kompilasi e-Rapor.</td></tr><tr><td style="text-align:left"><strong>Jenis Asesmen</strong></td><td style="text-align:left">✅</td><td style="text-align:left">Menentukan form: anekdot (narasi), ceklis (skor per indikator), hasil karya (wajib foto + narasi), foto berseri (<strong>2–6 foto</strong> + narasi).</td></tr><tr><td style="text-align:left"><strong>Elemen CP / TP</strong></td><td style="text-align:left">–</td><td style="text-align:left">Menandai asesmen ini sebagai bukti capaian TP tertentu (untuk pemetaan e-Rapor).</td></tr><tr><td style="text-align:left"><strong>Skala BB/MB/BSH/BSB</strong></td><td style="text-align:left">–</td><td style="text-align:left">Hanya pada Lembar Ceklis. <strong>BB</strong> Belum Berkembang · <strong>MB</strong> Mulai · <strong>BSH</strong> Sesuai Harapan · <strong>BSB</strong> Sangat Baik (default BSH).</td></tr><tr><td style="text-align:left"><strong>Catatan / Narasi</strong></td><td style="text-align:left">–</td><td style="text-align:left">Isi utama anekdot / narasi hasil karya / narasi foto berseri.</td></tr><tr><td style="text-align:left"><strong>Foto</strong></td><td style="text-align:left">✅ untuk Hasil Karya &amp; Foto Berseri</td><td style="text-align:left">Kamera/galeri; dikompresi otomatis. Foto berseri maks <strong>6 foto</strong>.</td></tr></tbody></table>
+<h3>G.2 Tab <strong>Riwayat</strong></h3>
+<ul>
+<li>Filter <strong>Semua ananda / tertentu</strong> dan <strong>jenis asesmen</strong>; jumlah bukti tampil di kanan.</li>
+<li>Setiap kartu menampilkan jenis asesmen, nama anak, tanggal, jumlah foto, narasi, chip skor ceklis, dan <strong>thumbnail foto</strong>.</li>
+<li>🗑️ = <strong>hapus asesmen</strong> (ini salah satu fitur yang punya tombol hapus).</li>
+</ul>
+<h3>G.3 Tab <strong>Draft e-Rapor</strong> (fitur otomatis)</h3>
+<p><strong>Langkah</strong></p>
+<ol>
+<li>Pilih <strong>Ananda</strong> + <strong>Dari/Sampai</strong> tanggal (default otomatis <strong>1 semester</strong> berjalan).</li>
+<li>Sistem menampilkan ringkasan bukti (jumlah asesmen, foto, aneka jenis) dan <strong>narasi capaian per elemen CP</strong> (termasuk TP tercapai &amp; skor tertinggi).</li>
+<li>Tekan <strong>📄 Salin Semua Narasi</strong> → tempel ke aplikasi e-Rapor PAUD resmi (Kemdikbud).</li>
+<li>Atau <strong>🖨️ Cetak Draft</strong> untuk arsip/catatan supervisi.</li>
+</ol>
+<table><thead><tr><th style="text-align:left">Isian</th><th style="text-align:left">Fungsi &amp; keterangan</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Ananda</strong></td><td style="text-align:left">Anak yang akan dibuatkan draft narasi.</td></tr><tr><td style="text-align:left"><strong>Dari / Sampai</strong></td><td style="text-align:left">Rentang periode kompilasi. Bawaan: semester berjalan (Semester 1 = Jul–Des, Semester 2 = Jan–Jun).</td></tr><tr><td style="text-align:left">Kotak teks hasil</td><td style="text-align:left">Teks narasi lengkap &amp; siap salin (read-only) — bisa juga diblok &amp; disalin manual.</td></tr></tbody></table>
+<hr />
+<h2>H. Jurnal Mengajar &amp; Jam Kerja (<code>/teacher/journal</code>)</h2>
+<h3>H.1 Presensi Kehadiran (masuk/pulang)</h3>
+<ol>
+<li>Tekan <strong>Presensi MASUK</strong> saat tiba (jam otomatis tercatat).</li>
+<li>Tekan <strong>Presensi PULANG</strong> saat selesai → muncul total jam hari itu.</li>
+<li>Tombol menjadi tidak aktif bila sudah presensi (mencegah dobel).</li>
+</ol>
+<table><thead><tr><th style="text-align:left">Tombol</th><th style="text-align:left">Fungsi &amp; keterangan</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Presensi MASUK</strong></td><td style="text-align:left">Mencatat jam kedatangan hari ini. Bila sudah ada, tombol menampilkan jam masuk.</td></tr><tr><td style="text-align:left"><strong>Presensi PULANG</strong></td><td style="text-align:left">Mencatat jam pulang &amp; menghitung durasi kerja.</td></tr><tr><td style="text-align:left">Badge status</td><td style="text-align:left">Menampilkan “Hadir/Sakit/Izin/Dinas Luar • masuk … • pulang …”. Status di luar “Hadir” biasanya diatur Kepala Sekolah.</td></tr></tbody></table>
+<h3>H.2 Isi Jurnal Mengajar</h3>
+<p><strong>Langkah:</strong> isi form → <strong>➕ Simpan Jurnal</strong> (durasi sesi dihitung otomatis di samping tombol).</p>
+<table><thead><tr><th style="text-align:left">Isian</th><th style="text-align:left">Wajib</th><th style="text-align:left">Fungsi &amp; keterangan</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Tanggal</strong></td><td style="text-align:left">–</td><td style="text-align:left">Tanggal pelaksanaan sesi.</td></tr><tr><td style="text-align:left"><strong>Kelas</strong></td><td style="text-align:left">–</td><td style="text-align:left">Kelas yang diajar pada sesi itu.</td></tr><tr><td style="text-align:left"><strong>Jam Mulai / Jam Selesai</strong></td><td style="text-align:left">–</td><td style="text-align:left">Rentang jam sesi → dipakai menghitung <strong>durasi (jam)</strong>.</td></tr><tr><td style="text-align:left"><strong>Anak Hadir</strong></td><td style="text-align:left">–</td><td style="text-align:left">Jumlah anak hadir pada sesi tersebut.</td></tr><tr><td style="text-align:left"><strong>Topik / Materi</strong></td><td style="text-align:left">✅</td><td style="text-align:left">Materi pokok sesi, mis. “Konsep panjang–pendek dengan loose parts”.</td></tr><tr><td style="text-align:left"><strong>Kegiatan Pembelajaran</strong></td><td style="text-align:left">–</td><td style="text-align:left">Ringkasan langkah kegiatan &amp; respon anak.</td></tr><tr><td style="text-align:left"><strong>Catatan Siswa / Kendala</strong></td><td style="text-align:left">–</td><td style="text-align:left">Catatan khusus anak atau kendala kelas (tampil dengan ikon 📌).</td></tr></tbody></table>
+<h3>H.3 Rekap Jam Mengajar</h3>
+<ol>
+<li>Pilih <strong>bulan</strong> (input bulan).</li>
+<li>Kartu statistik: <strong>Total Sesi</strong>, <strong>Total Jam</strong>, <strong>Hari Mengajar</strong>.</li>
+<li>Bawahnya daftar jurnal bulan itu (bisa dihapus 🗑️ per sesi).</li>
+<li><strong>🖨️ Cetak Rekap</strong> → dokumen resmi untuk arsip kinerja/tunjangan.</li>
+</ol>
+<blockquote>💡 Rekap ini juga muncul di dashboard <strong>Kepala Sekolah</strong> (untuk memantau &amp; menghitung jam kerja guru).</blockquote>
+<hr />
+<h2>I. Program Kurikulum 1 Tahun Ajaran (<code>/teacher/curriculum</code>)</h2>
+<p>Menu ini memuat <strong>peta tema per bulan</strong> (per kelas, per semester).</p>
+<p><strong>Langkah</strong></p>
+<ol>
+<li>Tekan <strong>➕ Tambah</strong> (kanan atas) → isi form → <strong>Simpan Kurikulum</strong>.</li>
+<li>Kartu kurikulum menampilkan badge <code>targetGroup • semester • Bulan</code> lalu <strong>Tema</strong>, <strong>Sub-Tema</strong>, dan daftar <strong>Tujuan &amp; Target Pembelajaran</strong>.</li>
+</ol>
+<table><thead><tr><th style="text-align:left">Isian</th><th style="text-align:left">Wajib</th><th style="text-align:left">Fungsi &amp; keterangan</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Kelas</strong></td><td style="text-align:left">✅</td><td style="text-align:left">Kelas sasaran kurikulum (memakai nama &amp; jenjang kelas resmi).</td></tr><tr><td style="text-align:left"><strong>Semester</strong></td><td style="text-align:left">–</td><td style="text-align:left">Semester 1 / Semester 2.</td></tr><tr><td style="text-align:left"><strong>Bulan</strong></td><td style="text-align:left">–</td><td style="text-align:left">Bulan pelaksanaan tema, mis. <code>Oktober</code>.</td></tr><tr><td style="text-align:left"><strong>Tema Pembelajaran</strong></td><td style="text-align:left">✅</td><td style="text-align:left">Tema besar, mis. “Aku Hamba Allah”.</td></tr><tr><td style="text-align:left"><strong>Sub-Tema</strong></td><td style="text-align:left">✅</td><td style="text-align:left">Turunan tema, mis. “Tubuhku Ciptaan Allah”.</td></tr><tr><td style="text-align:left"><strong>Target Pembelajaran (1 per baris)</strong></td><td style="text-align:left">✅</td><td style="text-align:left">Tulis tiap target di baris terpisah → otomatis menjadi butir-butir daftar.</td></tr></tbody></table>
+<blockquote>ℹ️ Orang tua dapat melihat kurikulum ini di menu <strong>Info Sekolah → Kurikulum 1 Tahun</strong>.</blockquote>
+<hr />
+<h2>J. Evaluasi &amp; Rapor Siswa (<code>/teacher/evaluations</code>)</h2>
+<p>Satu form untuk <strong>dua hal sekaligus</strong>: evaluasi berkala (domain) <strong>dan</strong> catatan rapor semester.</p>
+<p><strong>Langkah</strong></p>
+<ol>
+<li>Pilih <strong>Ananda</strong> (dropdown).</li>
+<li>Pilih <strong>Jenis Evaluasi</strong> (mis. <em>Evaluasi Mingguan PAUD</em>, <em>Evaluasi Bulanan</em>, dll).</li>
+<li>Tentukan <strong>indikator 4 domain</strong> (BSB/BSH/MB/BB).</li>
+<li>Tulis <strong>Catatan Anekdot / Observasi Perilaku</strong> dan <strong>Catatan Hasil Karya &amp; Rapor Semester</strong>.</li>
+<li>Tekan <strong>💾 Simpan Evaluasi &amp; Rapor Siswa</strong> → muncul notifikasi hijau, dan orang tua dapat melihatnya.</li>
+<li>Kartu <strong>💬 Respon &amp; Motivasi dari Orang Tua</strong> di bawah form: tekan <strong>Tandai Dibaca</strong> pada respon baru (🆕).</li>
+</ol>
+<table><thead><tr><th style="text-align:left">Isian</th><th style="text-align:left">Wajib</th><th style="text-align:left">Fungsi &amp; keterangan</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Ananda</strong></td><td style="text-align:left">✅</td><td style="text-align:left">Anak yang dievaluasi.</td></tr><tr><td style="text-align:left"><strong>Jenis Evaluasi</strong></td><td style="text-align:left">–</td><td style="text-align:left">Label jenis penilaian (muncul pada rapor/evaluasi orang tua).</td></tr><tr><td style="text-align:left"><strong>Agama &amp; Moral</strong></td><td style="text-align:left">–</td><td style="text-align:left">Skor domain nilai agama &amp; budi pekerti (BSB/BSH/MB/BB).</td></tr><tr><td style="text-align:left"><strong>Jati Diri</strong></td><td style="text-align:left">–</td><td style="text-align:left">Skor domain jati diri (kemandirian, sosial-emosional dasar).</td></tr><tr><td style="text-align:left"><strong>Literasi &amp; STEAM</strong></td><td style="text-align:left">–</td><td style="text-align:left">Skor domain literasi, sains, teknologi, seni.</td></tr><tr><td style="text-align:left"><strong>Fisik Motorik</strong></td><td style="text-align:left">–</td><td style="text-align:left">Skor motorik halus &amp; kasar.</td></tr><tr><td style="text-align:left"><strong>Catatan Anekdot / Observasi Perilaku</strong></td><td style="text-align:left">–</td><td style="text-align:left">Cerita nyata perilaku anak (bukti otentik).</td></tr><tr><td style="text-align:left"><strong>Catatan Hasil Karya &amp; Rapor Semester</strong></td><td style="text-align:left">–</td><td style="text-align:left">Rangkuman/apresiasi yang masuk ke <strong>Rapor Perkembangan</strong> semester.</td></tr></tbody></table>
+<blockquote>⚠️ Menyimpan form ini <strong>memperbarui</strong> evaluasi anak pada tanggal hari ini (tidak menumpuk) dan sekaligus memperbarui ringkasan rapor semester.</blockquote>
+<hr />
+<h2>K. Chat dengan Orang Tua (<code>/messages</code>)</h2>
+<ol>
+<li>Menu bawah → <strong>Chat</strong>.</li>
+<li>Ketik nama guru/orang tua/anak pada kotak <strong>🔍 Cari percakapan…</strong>.</li>
+<li>Klik percakapan → halaman chat: gelembung ungu = pesan Anda.</li>
+<li>Tulis pesan di kolom bawah → tekan tombol kirim (ikon ➤).</li>
+<li>Badge angka pada menu Chat = jumlah pesan belum dibaca.</li>
+</ol>
+<blockquote>💡 Gunakan chat untuk menindaklanjuti respon orang tua atau mengingatkan hal yang belum lengkap (mis. presensi/laporan).</blockquote>
+<hr />
+<h2>L. Galeri Cloud Sekolah (<code>/gallery</code>)</h2>
+<ol>
+<li>Tekan <strong>➕ Upload</strong> (khusus staf/guru).</li>
+<li>Isi <strong>Judul/Keterangan Foto</strong> + <strong>Kategori Galeri</strong> + <strong>Foto Galeri</strong> → <strong>Simpan ke Cloud</strong>.</li>
+<li>Klik kartu galeri → terbuka detail berisi panel <strong>Respon Orang Tua</strong> (emoji + komentar).</li>
+<li>Filter kategori: <strong>Semua · Fasilitas · KBM · Event · Prestasi</strong>.</li>
+</ol>
+<table><thead><tr><th style="text-align:left">Isian</th><th style="text-align:left">Wajib</th><th style="text-align:left">Fungsi &amp; keterangan</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Judul / Keterangan Foto</strong></td><td style="text-align:left">✅</td><td style="text-align:left">Nama/judul dokumentasi.</td></tr><tr><td style="text-align:left"><strong>Kategori Galeri</strong></td><td style="text-align:left">–</td><td style="text-align:left">Fasilitas Sekolah · Kegiatan Belajar (KBM) · Event Sekolah · Prestasi &amp; Piala.</td></tr><tr><td style="text-align:left"><strong>Foto Galeri</strong></td><td style="text-align:left">–</td><td style="text-align:left">Kamera/galeri (dikompresi otomatis, cache 1 tahun).</td></tr></tbody></table>
+<blockquote>⚠️ Belum ada tombol hapus untuk item galeri.</blockquote>
+<hr />
+<h2>M. Direktori Guru &amp; Staf (<code>/teachers</code>)</h2>
+<p>Hanya menampilkan profil guru/staf (nama, jabatan, pendidikan, motto, nomor HP) — <strong>tanpa form input</strong>. Data diisi Admin.</p>
+<hr />
+<h2>✅ Rutinitas harian guru (ringkas)</h2>
+<table><thead><tr><th style="text-align:left">Waktu</th><th style="text-align:left">Kegiatan</th><th style="text-align:left">Menu</th></tr></thead><tbody><tr><td style="text-align:left">Pagi</td><td style="text-align:left">Presensi <strong>MASUK</strong></td><td style="text-align:left">Jurnal &amp; Jam</td></tr><tr><td style="text-align:left">Pagi (kelas)</td><td style="text-align:left">Presensi siswa semua anak</td><td style="text-align:left">Beranda → Presensi Siswa</td></tr><tr><td style="text-align:left">Saat kegiatan</td><td style="text-align:left">Ambil foto &amp; <strong>Upload KBM</strong></td><td style="text-align:left">Menu Cepat → Upload KBM</td></tr><tr><td style="text-align:left">Selesai kelas</td><td style="text-align:left"><strong>Jurnal Mengajar</strong> sesi hari ini</td><td style="text-align:left">Jurnal &amp; Jam</td></tr><tr><td style="text-align:left">Siang/sore</td><td style="text-align:left"><strong>Laporan Harian</strong> tiap anak (+foto)</td><td style="text-align:left">Menu Cepat → Laporan Harian</td></tr><tr><td style="text-align:left">Mingguan</td><td style="text-align:left"><strong>RPPH/RPPM</strong> minggu depan (FINAL)</td><td style="text-align:left">Perencanaan</td></tr><tr><td style="text-align:left">Harian</td><td style="text-align:left"><strong>Asesmen</strong> (anekdot/ceklis/hasil karya/foto berseri)</td><td style="text-align:left">Asesmen</td></tr><tr><td style="text-align:left">Bulanan</td><td style="text-align:left"><strong>Evaluasi &amp; Rapor</strong>, <strong>Buku Kenangan</strong></td><td style="text-align:left">Evaluasi / Buku Kenangan</td></tr><tr><td style="text-align:left">Pulang</td><td style="text-align:left">Presensi <strong>PULANG</strong></td><td style="text-align:left">Jurnal &amp; Jam</td></tr></tbody></table>
+<h2>🆘 Troubleshooting guru</h2>
+<table><thead><tr><th style="text-align:left">Gejala</th><th style="text-align:left">Solusi</th></tr></thead><tbody><tr><td style="text-align:left">Nama anak tidak muncul di daftar</td><td style="text-align:left">Pastikan anak terdaftar di <strong>kelas Anda</strong> (minta Admin menautkan kelas/anak).</td></tr><tr><td style="text-align:left">Foto gagal terunggah</td><td style="text-align:left">Cek internet; foto tetap bisa dicoba ulang. Video &gt; 10 MB ditolak (pakai foto).</td></tr><tr><td style="text-align:left">Tombol cetak tidak jalan</td><td style="text-align:left">Izinkan <strong>popup</strong> di browser.</td></tr><tr><td style="text-align:left">“RPPH minggu ini” di KPI kepsek bernilai 0</td><td style="text-align:left">Simpan RPPH dengan <strong>✅ FINAL</strong> dan pastikan tanggal/awal minggu sesuai minggu berjalan.</td></tr><tr><td style="text-align:left">Respon orang tua tidak terlihat</td><td style="text-align:left">Buka kartu yang bersangkutan (KBM/ananda) → panel <strong>Respon Orang Tua</strong>; tekan <strong>🔔 respon</strong> untuk menandai dibaca.</td></tr></tbody></table>
+</body></html>
