@@ -9,6 +9,7 @@ export default function Navbar() {
   const {
     currentUser, logout, selectedChild, childrenList, setSelectedChildId,
     branches, currentBranch, currentBranchId, setCurrentBranchId, quickSwitchRole,
+    isCloudMode,
   } = useApp();
 
   if (!currentUser) return null;
@@ -129,40 +130,42 @@ export default function Navbar() {
 
         {/* Right: Quick Role Switcher + Galeri + Logout */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
-          <div
-            title="Pindah peran cepat untuk uji coba workflow Kepsek ↔ Guru ↔ Orang Tua"
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '4px',
-              background: 'rgba(255,255,255,.18)',
-              border: '1px solid rgba(255,255,255,.3)',
-              borderRadius: '12px',
-              padding: '4px 8px',
-            }}
-          >
-            <RefreshCw size={13} color="#fff" />
-            <select
-              value={currentUser.role}
-              onChange={handleRoleSwitch}
-              aria-label="Pindah Peran Uji Coba"
+          {(!isCloudMode || currentUser.role === 'superadmin') && (
+            <div
+              title="Pindah peran cepat untuk uji coba workflow Kepsek ↔ Guru ↔ Orang Tua"
               style={{
-                background: 'transparent',
-                color: '#fff',
-                fontSize: '.72rem',
-                fontWeight: 800,
-                border: 'none',
-                outline: 'none',
-                cursor: 'pointer',
-                fontFamily: 'Nunito, sans-serif',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '4px',
+                background: 'rgba(255,255,255,.18)',
+                border: '1px solid rgba(255,255,255,.3)',
+                borderRadius: '12px',
+                padding: '4px 8px',
               }}
             >
-              <option value="principal" style={{ color: '#1E1B4B' }}>Peran: Kepsek</option>
-              <option value="teacher" style={{ color: '#1E1B4B' }}>Peran: Guru</option>
-              <option value="parent" style={{ color: '#1E1B4B' }}>Peran: Orang Tua</option>
-              <option value="superadmin" style={{ color: '#1E1B4B' }}>Peran: Admin</option>
-            </select>
-          </div>
+              <RefreshCw size={13} color="#fff" />
+              <select
+                value={currentUser.role}
+                onChange={handleRoleSwitch}
+                aria-label="Pindah Peran Uji Coba"
+                style={{
+                  background: 'transparent',
+                  color: '#fff',
+                  fontSize: '.72rem',
+                  fontWeight: 800,
+                  border: 'none',
+                  outline: 'none',
+                  cursor: 'pointer',
+                  fontFamily: 'Nunito, sans-serif',
+                }}
+              >
+                <option value="principal" style={{ color: '#1E1B4B' }}>Peran: Kepsek</option>
+                <option value="teacher" style={{ color: '#1E1B4B' }}>Peran: Guru</option>
+                <option value="parent" style={{ color: '#1E1B4B' }}>Peran: Orang Tua</option>
+                <option value="superadmin" style={{ color: '#1E1B4B' }}>Peran: Admin</option>
+              </select>
+            </div>
+          )}
 
           <Link
             to="/gallery"

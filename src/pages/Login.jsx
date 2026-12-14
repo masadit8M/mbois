@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { ShieldCheck, BookOpen, GraduationCap, HeartHandshake, ArrowRight } from 'lucide-react';
 
 export default function Login() {
-  const { login } = useApp();
+  const { login, isCloudMode } = useApp();
   const navigate = useNavigate();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
@@ -108,50 +108,60 @@ export default function Login() {
 
         {/* White card form */}
         <div className="bg-white rounded-[28px] shadow-2xl px-6 pt-7 pb-8">
-          <p className="text-slate-600 text-xs font-bold mb-4 text-center">
-            Klik salah satu peran di bawah untuk langsung uji coba interaktif (1-Klik Masuk), atau gunakan form login:
-          </p>
+          {!isCloudMode && (
+            <>
+              <p className="text-slate-600 text-xs font-bold mb-4 text-center">
+                Klik salah satu peran di bawah untuk langsung uji coba interaktif (1-Klik Masuk), atau gunakan form login:
+              </p>
 
-          {/* 1-Click Demo Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-6">
-            {DEMO_ROLES.map((item) => {
-              const Icon = item.icon;
-              return (
-                <button
-                  key={item.user}
-                  type="button"
-                  disabled={loading}
-                  onClick={() => quickLogin(item.user, item.pass)}
-                  style={{ background: item.bg, borderColor: item.border }}
-                  className="border-2 rounded-2xl p-3 text-left transition-all hover:scale-[1.02] active:scale-[0.99] cursor-pointer"
-                >
-                  <div className="flex items-center justify-between mb-1">
-                    <Icon size={18} style={{ color: item.color }} />
-                    <span
-                      style={{ color: item.color }}
-                      className="text-[10px] font-black uppercase tracking-wider bg-white/80 px-2 py-0.5 rounded-full"
+              {/* 1-Click Demo Cards */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-6">
+                {DEMO_ROLES.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <button
+                      key={item.user}
+                      type="button"
+                      disabled={loading}
+                      onClick={() => quickLogin(item.user, item.pass)}
+                      style={{ background: item.bg, borderColor: item.border }}
+                      className="border-2 rounded-2xl p-3 text-left transition-all hover:scale-[1.02] active:scale-[0.99] cursor-pointer"
                     >
-                      {item.user}
-                    </span>
-                  </div>
-                  <span className="block text-xs font-black text-slate-900 leading-tight">
-                    {item.title}
-                  </span>
-                  <span className="block text-[10px] text-slate-600 font-semibold mt-0.5 leading-snug">
-                    {item.sub}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+                      <div className="flex items-center justify-between mb-1">
+                        <Icon size={18} style={{ color: item.color }} />
+                        <span
+                          style={{ color: item.color }}
+                          className="text-[10px] font-black uppercase tracking-wider bg-white/80 px-2 py-0.5 rounded-full"
+                        >
+                          {item.user}
+                        </span>
+                      </div>
+                      <span className="block text-xs font-black text-slate-900 leading-tight">
+                        {item.title}
+                      </span>
+                      <span className="block text-[10px] text-slate-600 font-semibold mt-0.5 leading-snug">
+                        {item.sub}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
 
-          <div className="relative flex items-center justify-center my-4">
-            <div className="border-t border-slate-200 w-full" />
-            <span className="bg-white px-3 text-[10px] font-black text-slate-400 uppercase tracking-widest whitespace-nowrap">
-              Atau Login Manual
-            </span>
-            <div className="border-t border-slate-200 w-full" />
-          </div>
+              <div className="relative flex items-center justify-center my-4">
+                <div className="border-t border-slate-200 w-full" />
+                <span className="bg-white px-3 text-[10px] font-black text-slate-400 uppercase tracking-widest whitespace-nowrap">
+                  Atau Login Manual
+                </span>
+                <div className="border-t border-slate-200 w-full" />
+              </div>
+            </>
+          )}
+
+          {isCloudMode && (
+            <p className="text-slate-600 text-xs font-bold mb-5 text-center">
+              Masuk menggunakan akun Kepala Sekolah, Guru, Orang Tua, atau Admin Sekolah yang terdaftar.
+            </p>
+          )}
 
           {error && (
             <div className="mb-4 bg-red-50 border border-red-200 text-red-700 text-xs font-bold rounded-2xl px-4 py-3">
@@ -166,7 +176,7 @@ export default function Login() {
                 type="text"
                 value={username}
                 onChange={e => setUsername(e.target.value)}
-                placeholder="kepsek / guru / ortu / admin"
+                placeholder={isCloudMode ? 'Masukkan username Anda' : 'kepsek / guru / ortu / admin'}
                 className="k-input"
                 required
               />

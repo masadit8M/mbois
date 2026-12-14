@@ -43,6 +43,11 @@ export const REACTION_EMOJIS = ['❤️', '👍', '👏', '😍', '🎉'];
 
 const AppContext = createContext();
 
+const ENV_SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || '';
+const IS_CLOUD_MODE = Boolean(
+  supabase && ENV_SUPABASE_URL && !ENV_SUPABASE_URL.includes('placeholder-project')
+);
+
 // ─── Multi-Branch (Cabang) ───
 const DEFAULT_BRANCH_ID = 'branch-ip';
 const normalizeBranch = (item) => item?.branchId || DEFAULT_BRANCH_ID;
@@ -429,10 +434,10 @@ export function AppProvider({ children }) {
     ...c,
   }));
 
-  const [teachers, setTeachers] = useState(savedDB?.teachers?.length ? savedDB.teachers : MOCK_TEACHERS);
-  const [parents, setParents] = useState(savedDB?.parents?.length ? savedDB.parents : MOCK_PARENTS);
-  const [childrenList, setChildrenList] = useState(savedDB?.children?.length ? savedDB.children : defaultChildren);
-  const [broadcasts, setBroadcasts] = useState(savedDB?.broadcasts || MOCK_BROADCASTS);
+  const [teachers, setTeachers] = useState(savedDB?.teachers?.length ? savedDB.teachers : (IS_CLOUD_MODE ? [] : MOCK_TEACHERS));
+  const [parents, setParents] = useState(savedDB?.parents?.length ? savedDB.parents : (IS_CLOUD_MODE ? [] : MOCK_PARENTS));
+  const [childrenList, setChildrenList] = useState(savedDB?.children?.length ? savedDB.children : (IS_CLOUD_MODE ? [] : defaultChildren));
+  const [broadcasts, setBroadcasts] = useState(savedDB?.broadcasts || (IS_CLOUD_MODE ? [] : MOCK_BROADCASTS));
   const [runningTexts, setRunningTexts] = useState(savedDB?.runningTexts || []);
   const [curriculumPlans, setCurriculumPlans] = useState(savedDB?.curriculumPlans || []);
   const [dailySchedules, setDailySchedules] = useState(
@@ -444,16 +449,16 @@ export function AppProvider({ children }) {
   const [kbmActivities, setKbmActivities] = useState(savedDB?.kbmActivities || []);
   const [schoolEvents, setSchoolEvents] = useState(savedDB?.schoolEvents || []);
   const [achievements, setAchievements] = useState(savedDB?.achievements || []);
-  const [schoolGallery, setSchoolGallery] = useState(savedDB?.schoolGallery?.length ? savedDB.schoolGallery : MOCK_SCHOOL_GALLERY);
-  const [comments, setComments] = useState(savedDB?.comments || MOCK_COMMENTS);
-  const [chats, setChats] = useState(savedDB?.chats || MOCK_CHATS);
-  const [evaluations, setEvaluations] = useState(savedDB?.evaluations || MOCK_EVALUATIONS);
-  const [semesterReports, setSemesterReports] = useState(savedDB?.semesterReports?.length ? savedDB.semesterReports : MOCK_SEMESTER_REPORTS);
-  const [attendances, setAttendances] = useState(savedDB?.attendances?.length ? savedDB.attendances : MOCK_ATTENDANCES);
-  const [classes, setClasses] = useState(savedDB?.classes || MOCK_CLASSES);
-  const [dailyReports, setDailyReports] = useState(savedDB?.dailyReports?.length ? savedDB.dailyReports : MOCK_DAILY_REPORTS);
-  const [documentation, setDocumentation] = useState(savedDB?.documentation?.length ? savedDB.documentation : MOCK_DOCUMENTATION);
-  const [parentResponses, setParentResponses] = useState(savedDB?.parentResponses?.length ? savedDB.parentResponses : MOCK_PARENT_RESPONSES);
+  const [schoolGallery, setSchoolGallery] = useState(savedDB?.schoolGallery || (IS_CLOUD_MODE ? [] : MOCK_SCHOOL_GALLERY));
+  const [comments, setComments] = useState(savedDB?.comments || (IS_CLOUD_MODE ? [] : MOCK_COMMENTS));
+  const [chats, setChats] = useState(savedDB?.chats || (IS_CLOUD_MODE ? [] : MOCK_CHATS));
+  const [evaluations, setEvaluations] = useState(savedDB?.evaluations || (IS_CLOUD_MODE ? [] : MOCK_EVALUATIONS));
+  const [semesterReports, setSemesterReports] = useState(savedDB?.semesterReports || (IS_CLOUD_MODE ? [] : MOCK_SEMESTER_REPORTS));
+  const [attendances, setAttendances] = useState(savedDB?.attendances || (IS_CLOUD_MODE ? [] : MOCK_ATTENDANCES));
+  const [classes, setClasses] = useState(savedDB?.classes || (IS_CLOUD_MODE ? [] : MOCK_CLASSES));
+  const [dailyReports, setDailyReports] = useState(savedDB?.dailyReports || (IS_CLOUD_MODE ? [] : MOCK_DAILY_REPORTS));
+  const [documentation, setDocumentation] = useState(savedDB?.documentation || (IS_CLOUD_MODE ? [] : MOCK_DOCUMENTATION));
+  const [parentResponses, setParentResponses] = useState(savedDB?.parentResponses || (IS_CLOUD_MODE ? [] : MOCK_PARENT_RESPONSES));
 
   // ─── 4 Pilar Kurikulum Kepala Sekolah (Prota, CP-ATP, KKTP, Indikator) + Dokumen ───
   const [annualPrograms, setAnnualPrograms] = useState(savedDB?.annualPrograms?.length ? savedDB.annualPrograms : MOCK_ANNUAL_PROGRAMS);
@@ -463,9 +468,9 @@ export function AppProvider({ children }) {
   const [indicators, setIndicators] = useState(savedDB?.indicators?.length ? savedDB.indicators : DEFAULT_INDICATORS);
 
   // ─── RPM Mingguan Guru (Drag & Drop + Centang) & Asesmen Otentik ───
-  const [rpmPlans, setRpmPlans] = useState(savedDB?.rpmPlans?.length ? savedDB.rpmPlans : MOCK_RPM_PLANS);
+  const [rpmPlans, setRpmPlans] = useState(savedDB?.rpmPlans || (IS_CLOUD_MODE ? [] : MOCK_RPM_PLANS));
   const [rpphPlans, setRpphPlans] = useState(savedDB?.rpphPlans || []);
-  const [assessments, setAssessments] = useState(savedDB?.assessments?.length ? savedDB.assessments : MOCK_ASSESSMENTS);
+  const [assessments, setAssessments] = useState(savedDB?.assessments || (IS_CLOUD_MODE ? [] : MOCK_ASSESSMENTS));
 
   // State kompatibilitas modul lama
   const [curriculumAdaptations, setCurriculumAdaptations] = useState(savedDB?.curriculumAdaptations || []);
@@ -475,14 +480,14 @@ export function AppProvider({ children }) {
   const [supervisions, setSupervisions] = useState(savedDB?.supervisions || []);
   const [teacherAttendances, setTeacherAttendances] = useState(savedDB?.teacherAttendances || []);
   const [teachingJournals, setTeachingJournals] = useState(savedDB?.teachingJournals || []);
-  const [inventory, setInventory] = useState(savedDB?.inventory || MOCK_INVENTORY);
-  const [bopEntries, setBopEntries] = useState(savedDB?.bopEntries || MOCK_BOP_ENTRIES);
+  const [inventory, setInventory] = useState(savedDB?.inventory || (IS_CLOUD_MODE ? [] : MOCK_INVENTORY));
+  const [bopEntries, setBopEntries] = useState(savedDB?.bopEntries || (IS_CLOUD_MODE ? [] : MOCK_BOP_ENTRIES));
 
   // Toast Notification State
   const [toast, setToast] = useState(null);
 
   const [userAccounts, setUserAccounts] = useState(
-    savedDB?.userAccounts || MOCK_USER_ACCOUNTS
+    savedDB?.userAccounts?.length ? savedDB.userAccounts : (IS_CLOUD_MODE ? [] : MOCK_USER_ACCOUNTS)
   );
 
   // Simpan seluruh state ke localStorage agar interaktif penuh di localhost
@@ -546,14 +551,13 @@ export function AppProvider({ children }) {
 
   // ─── Sinkronisasi dua arah saat startup ───
   useEffect(() => {
-    const sbUrl = import.meta.env.VITE_SUPABASE_URL || '';
-    if (!supabase || !sbUrl || sbUrl.includes('placeholder-project')) return;
-    const mergeTable = async (table, localRows, toRow, fromRow, setState, sorter, cloudWinsWhenPopulated = false) => {
+    if (!IS_CLOUD_MODE) return;
+    const mergeTable = async (table, localRows, toRow, fromRow, setState, sorter, cloudAuthoritative = false) => {
       try {
         const { data, error } = await supabase.from(table).select('*');
         if (error) { console.warn(`Merge ${table} gagal:`, error.message); return; }
         const cloudRows = data || [];
-        if (cloudWinsWhenPopulated && cloudRows.length > 0) {
+        if (cloudAuthoritative) {
           const mapped = cloudRows.map(fromRow);
           setState(sorter ? [...mapped].sort(sorter) : mapped);
           return;
@@ -579,13 +583,13 @@ export function AppProvider({ children }) {
     };
 
     (async () => {
-      await mergeTable('kbtk_teachers', teachers, teacherToRow, rowToTeacher, setTeachers);
+      await mergeTable('kbtk_teachers', teachers, teacherToRow, rowToTeacher, setTeachers, null, true);
       await mergeTable('kbtk_parents', parents, parentToRow, rowToParent, setParents, null, true);
       await mergeTable('kbtk_children', childrenList, childToRow, rowToChild, setChildrenList,
         (a, b) => String(a.name || '').localeCompare(String(b.name || '')), true);
-      await mergeTable('kbtk_classes', classes, classToRow, rowToClass, setClasses);
+      await mergeTable('kbtk_classes', classes, classToRow, rowToClass, setClasses, null, true);
       await mergeTable('kbtk_broadcasts', broadcasts, broadcastToRow, rowToBroadcast, setBroadcasts,
-        (a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+        (a, b) => new Date(b.createdAt) - new Date(a.createdAt), true);
       // Akun: password lokal di-hash dulu sebelum dikirim ke cloud
       await mergeTable('kbtk_user_accounts', userAccounts,
         async (a) => ({
@@ -595,10 +599,10 @@ export function AppProvider({ children }) {
         }),
         (r) => ({
           id: r.id, username: r.username, password: r.password, role: r.role,
-          userId: r.userId || r.id, branchId: r.branchId || undefined,
+          userId: r.userId || r.id, branchId: r.branchId || r.branch_id || undefined,
           isActive: r.isActive !== false, name: r.name || r.username
         }),
-        setUserAccounts);
+        setUserAccounts, null, true);
       // Fase 3 — Langkah 3: konten "Perjalanan Belajar Ananda" lintas perangkat.
       // Diletakkan setelah teachers/parents/children karena ketiganya adalah
       // target FK ("teacherId", "childId", "parentId") tabel-tabel di bawah.
@@ -610,23 +614,23 @@ export function AppProvider({ children }) {
         setParentResponses, (a, b) => new Date(b.timestamp) - new Date(a.timestamp), true);
       // ─── Fase 3 — Langkah 4: sinkron penuh semua fitur ───
       await mergeTable('kbtk_running_texts', runningTexts, runningTextToRow, rowToRunningText,
-        setRunningTexts, (a, b) => (a.priority || 0) - (b.priority || 0));
-      await mergeTable('kbtk_curriculum_plans', curriculumPlans, curriculumPlanToRow, rowToCurriculumPlan, setCurriculumPlans);
+        setRunningTexts, (a, b) => (a.priority || 0) - (b.priority || 0), true);
+      await mergeTable('kbtk_curriculum_plans', curriculumPlans, curriculumPlanToRow, rowToCurriculumPlan, setCurriculumPlans, null, true);
       await mergeTable('kbtk_daily_schedules', dailySchedules, scheduleToRow, rowToSchedule,
         setDailySchedules, (a, b) => String(a.time || '').localeCompare(String(b.time || '')));
       await mergeTable('kbtk_snack_menus', snackMenus, snackToRow, rowToSnack, setSnackMenus);
       await mergeTable('kbtk_kbm_activities', kbmActivities, kbmToRow, rowToKbm,
-        setKbmActivities, (a, b) => String(b.date).localeCompare(String(a.date)));
+        setKbmActivities, (a, b) => String(b.date).localeCompare(String(a.date)), true);
       await mergeTable('kbtk_school_events', schoolEvents, eventToRow, rowToEvent,
-        setSchoolEvents, (a, b) => String(b.eventDate || '').localeCompare(String(a.eventDate || '')));
+        setSchoolEvents, (a, b) => String(b.eventDate || '').localeCompare(String(a.eventDate || '')), true);
       await mergeTable('kbtk_achievements', achievements, achievementToRow, rowToAchievement,
-        setAchievements, (a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+        setAchievements, (a, b) => String(b.date || '').localeCompare(String(a.date || '')), true);
       await mergeTable('kbtk_school_gallery', schoolGallery, galleryToRow, rowToGallery,
-        setSchoolGallery, (a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+        setSchoolGallery, (a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0), true);
       await mergeTable('kbtk_comments', comments, commentToRow, rowToComment,
-        setComments, (a, b) => new Date(b.timestamp || 0) - new Date(a.timestamp || 0));
+        setComments, (a, b) => new Date(b.timestamp || 0) - new Date(a.timestamp || 0), true);
       await mergeTable('kbtk_chats', chats, chatToRow, rowToChat,
-        setChats, (a, b) => new Date(b.lastTime || 0) - new Date(a.lastTime || 0));
+        setChats, (a, b) => new Date(b.lastTime || 0) - new Date(a.lastTime || 0), true);
       await mergeTable('kbtk_evaluations', evaluations, evaluationToRow, rowToEvaluation,
         setEvaluations, (a, b) => String(b.date).localeCompare(String(a.date)), true);
       await mergeTable('kbtk_semester_reports', semesterReports, semesterReportToRow, rowToSemesterReport, setSemesterReports, null, true);
@@ -635,32 +639,32 @@ export function AppProvider({ children }) {
       await mergeTable('kbtk_annual_programs', annualPrograms, annualProgramToRow, rowToAnnualProgram,
         setAnnualPrograms, (a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
       await mergeTable('kbtk_curriculum_adaptations', curriculumAdaptations, adaptationToRow, rowToAdaptation,
-        setCurriculumAdaptations, (a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+        setCurriculumAdaptations, (a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0), true);
       await mergeTable('kbtk_principal_tasks', principalTasks, taskToRow, rowToTask,
-        setPrincipalTasks, (a, b) => String(a.dueDate || '9999').localeCompare(String(b.dueDate || '9999')));
+        setPrincipalTasks, (a, b) => String(a.dueDate || '9999').localeCompare(String(b.dueDate || '9999')), true);
       // ─── MBOIS Modul 1: Perencanaan Pembelajaran (CP/TP, P5, RPPH) ───
       await mergeTable('kbtk_prota_items', protaItems, protaToRow, rowToProta, setProtaItems);
       await mergeTable('kbtk_kktp_criteria', kktpCriteria, kktpToRow, rowToKktp, setKktpCriteria);
       await mergeTable('kbtk_indicators', indicators, indicatorToRow, rowToIndicator, setIndicators);
       await mergeTable('kbtk_rpm_plans', rpmPlans, rpmToRow, rowToRpm,
-        setRpmPlans, (a, b) => new Date(b.updatedAt || b.createdAt || 0) - new Date(a.updatedAt || a.createdAt || 0));
+        setRpmPlans, (a, b) => new Date(b.updatedAt || b.createdAt || 0) - new Date(a.updatedAt || a.createdAt || 0), true);
       await mergeTable('kbtk_cp_elements', cpElements, cpElementToRow, rowToCpElement, setCpElements);
       await mergeTable('kbtk_p5_themes', p5Themes, p5ThemeToRow, rowToP5Theme, setP5Themes);
       await mergeTable('kbtk_rpph_plans', rpphPlans, rpphToRow, rowToRpph,
-        setRpphPlans, (a, b) => String(b.date || b.weekStart || '').localeCompare(String(a.date || a.weekStart || '')));
+        setRpphPlans, (a, b) => String(b.date || b.weekStart || '').localeCompare(String(a.date || a.weekStart || '')), true);
       // ─── MBOIS Modul 2–4 ───
       await mergeTable('kbtk_assessments', assessments, assessmentToRow, rowToAssessment,
         setAssessments, (a, b) => String(b.date || '').localeCompare(String(a.date || '')), true);
       await mergeTable('kbtk_pkg_rubric', pkgRubric, rubricToRow, rowToRubric, setPkgRubric);
       await mergeTable('kbtk_supervisions', supervisions, supervisionToRow, rowToSupervision,
-        setSupervisions, (a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+        setSupervisions, (a, b) => String(b.date || '').localeCompare(String(a.date || '')), true);
       await mergeTable('kbtk_teacher_attendances', teacherAttendances, teacherAttendanceToRow, rowToTeacherAttendance,
-        setTeacherAttendances, (a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+        setTeacherAttendances, (a, b) => String(b.date || '').localeCompare(String(a.date || '')), true);
       await mergeTable('kbtk_teaching_journals', teachingJournals, journalToRow, rowToJournal,
-        setTeachingJournals, (a, b) => String(b.date || '').localeCompare(String(a.date || '')));
-      await mergeTable('kbtk_inventory', inventory, inventoryToRow, rowToInventory, setInventory);
+        setTeachingJournals, (a, b) => String(b.date || '').localeCompare(String(a.date || '')), true);
+      await mergeTable('kbtk_inventory', inventory, inventoryToRow, rowToInventory, setInventory, null, true);
       await mergeTable('kbtk_bop_entries', bopEntries, bopToRow, rowToBop,
-        setBopEntries, (a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+        setBopEntries, (a, b) => String(b.date || '').localeCompare(String(a.date || '')), true);
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -688,7 +692,7 @@ export function AppProvider({ children }) {
               password,
               role: row.role,
               userId: row.userId || row.id,
-              branchId: row.branchId || undefined,
+              branchId: row.branchId || row.branch_id || undefined,
               isActive: row.isActive !== false,
               name: row.name || row.username
             };
@@ -699,8 +703,8 @@ export function AppProvider({ children }) {
       }
     }
 
-    // 2) Fallback: akun lokal (mock seed + akun yang dibuat admin)
-    if (!foundAcc) {
+    // 2) Fallback: akun lokal hanya bila bukan mode cloud
+    if (!foundAcc && !IS_CLOUD_MODE) {
       const localAcc = userAccounts.find(
         acc => acc.username.toLowerCase() === username.trim().toLowerCase()
       );
@@ -1319,16 +1323,12 @@ export function AppProvider({ children }) {
       : 'Catatan revisi rapor dikirim ke Guru.');
   };
 
-  // Ganti peran instan (memudahkan uji coba alur Kepsek -> Guru -> Ortu di localhost)
+  // Ganti peran instan (untuk Admin di mode cloud atau demo lokal)
   const quickSwitchRole = (targetRole) => {
-    const presetUsernames = {
-      principal: 'kepsek',
-      teacher: 'guru',
-      parent: 'ortu',
-      superadmin: 'admin',
-    };
-    const uname = presetUsernames[targetRole];
-    const foundAcc = userAccounts.find(a => a.username === uname) || MOCK_USER_ACCOUNTS.find(a => a.role === targetRole);
+    const foundAcc =
+      userAccounts.find(a => a.isActive !== false && a.role === targetRole && normalizeBranch(a) === currentBranchId) ||
+      userAccounts.find(a => a.isActive !== false && a.role === targetRole) ||
+      (!IS_CLOUD_MODE ? MOCK_USER_ACCOUNTS.find(a => a.role === targetRole) : null);
     if (!foundAcc) return false;
     const branchId = normalizeBranch(foundAcc);
     let userDetails = { ...foundAcc, branchId };
@@ -2873,6 +2873,7 @@ export function AppProvider({ children }) {
     markResponsesSeen,
     markAttendanceBulk,
     uploadPhoto,
+    isCloudMode: IS_CLOUD_MODE,
     toast,
     showToast
   };
