@@ -1155,6 +1155,13 @@ ALTER TABLE kbtk_children ADD COLUMN IF NOT EXISTS "healthNotes" TEXT;
 
 ALTER TABLE kbtk_annual_programs ADD COLUMN IF NOT EXISTS "docType" TEXT DEFAULT 'prota';
 
+ALTER TABLE kbtk_broadcasts ADD COLUMN IF NOT EXISTS "attachmentUrl" TEXT;
+ALTER TABLE kbtk_broadcasts ADD COLUMN IF NOT EXISTS "attachmentName" TEXT;
+
+ALTER TABLE kbtk_comments ADD COLUMN IF NOT EXISTS "isReaction" BOOLEAN DEFAULT FALSE;
+ALTER TABLE kbtk_comments ADD COLUMN IF NOT EXISTS emoji TEXT;
+ALTER TABLE kbtk_comments ADD COLUMN IF NOT EXISTS "seenByTeacher" BOOLEAN DEFAULT FALSE;
+
 ALTER TABLE kbtk_assessments ADD COLUMN IF NOT EXISTS "rpmId" TEXT;
 ALTER TABLE kbtk_assessments ADD COLUMN IF NOT EXISTS score TEXT;
 ALTER TABLE kbtk_assessments ADD COLUMN IF NOT EXISTS "indicatorIds" JSONB DEFAULT '[]';
