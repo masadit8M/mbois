@@ -363,8 +363,8 @@ export default function StudentsPage() {
                       ))}
                     </div>
                   ) : (
-                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-emerald-100 text-emerald-700">
-                      Hari ini: {todayAtt?.status || 'Hadir'}
+                    <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-black ${todayAtt?.status ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-600'}`}>
+                      Hari ini: {todayAtt?.status || 'Belum diabsen'}
                     </span>
                   )}
                 </div>
