@@ -8,15 +8,17 @@ import {
   parseCurriculumSpreadsheet,
 } from '../../utils/curriculumFormat';
 import { getDocType } from '../../utils/docTypes';
+import BroadcastTab from '../admin/BroadcastTab';
 import {
   Upload, Download, PlusCircle, Trash2, Sparkles, CheckCircle2,
-  FileSpreadsheet, FileText, ThumbsUp, MessageSquare, Users, ArrowRight, Pencil
+  FileSpreadsheet, FileText, ThumbsUp, MessageSquare, Users, ArrowRight, Pencil, Megaphone
 } from 'lucide-react';
 
 export default function PrincipalDashboard() {
   const {
     currentBranch,
     classList,
+    teachers,
     childrenList,
     protaItems, addProtaItem, deleteProtaItem, importProtaItems,
     cpElements, addTp, deleteTp, importCpAtpItems,
@@ -346,6 +348,17 @@ export default function PrincipalDashboard() {
             }`}
           >
             👍 Validasi RPM Guru {pendingRpms.length > 0 ? `(${pendingRpms.length})` : ''}
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('guru-broadcast')}
+            className={`px-4 py-2.5 rounded-full text-xs font-black whitespace-nowrap transition-all cursor-pointer border-2 ${
+              activeTab === 'guru-broadcast'
+                ? 'bg-emerald-600 text-white border-emerald-600 shadow-md'
+                : 'bg-white text-slate-700 border-slate-200 hover:border-emerald-300'
+            }`}
+          >
+            👩‍🏫 Guru &amp; Broadcast ({teachers.length})
           </button>
         </div>
 
@@ -1261,6 +1274,42 @@ export default function PrincipalDashboard() {
                 </div>
               </div>
             </div>
+          </div>
+        )}
+        {/* ════════════════════════════════════════════════════════════════
+            TAB 6: DAFTAR GURU CABANG & BROADCAST PENGUMUMAN
+           ════════════════════════════════════════════════════════════════ */}
+        {activeTab === 'guru-broadcast' && (
+          <div className="space-y-4">
+            <div className="k-card">
+              <div className="k-card-body space-y-3">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <h2 className="text-base font-black text-slate-900 flex items-center gap-2">
+                    <Users size={18} className="text-emerald-600" /> Tim Guru &amp; Wali Kelas — {currentBranch?.name} ({teachers.length})
+                  </h2>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {teachers.map(t => {
+                    const studentCount = childrenList.filter(c => c.classId === t.homeroomClassId).length;
+                    const rpmCount = rpmPlans.filter(r => r.teacherId === t.id || r.classId === t.homeroomClassId).length;
+                    return (
+                      <div key={t.id} className="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200">
+                        <img src={t.photo} alt={t.name} className="w-12 h-12 rounded-2xl object-cover flex-shrink-0 border border-slate-200" />
+                        <div className="min-w-0 flex-1">
+                          <div className="font-black text-sm text-slate-900 truncate">{t.name}</div>
+                          <div className="text-xs font-bold text-purple-700">{t.roleTitle} • {t.class}</div>
+                          <div className="text-[11px] font-semibold text-slate-500 mt-0.5">
+                            {studentCount} siswa • {rpmCount} RPM • {t.phone}
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            <BroadcastTab />
           </div>
         )}
       </div>

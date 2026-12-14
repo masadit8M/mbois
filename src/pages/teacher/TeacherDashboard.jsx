@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useApp } from '../../context/AppContext';
 import {
   Layers, CheckCircle2, Users, Image as ImageIcon, FileSpreadsheet,
-  ArrowRight, MessageCircle, Sparkles, Clock, Paperclip
+  ArrowRight, MessageCircle, Sparkles, Clock, Paperclip, Megaphone
 } from 'lucide-react';
 
 export default function TeacherDashboard() {
@@ -24,22 +24,24 @@ export default function TeacherDashboard() {
     attendances,
     markAttendance,
     comments,
+    broadcasts,
   } = useApp();
 
   const activeClass = myClasses?.[0] || classList?.[0] || null;
   const classStudents = useMemo(() => {
     if (!activeClass) return childrenList;
-    const filtered = childrenList.filter(c => c.classId === activeClass.id);
-    return filtered.length > 0 ? filtered : childrenList;
+    return childrenList.filter(c => c.classId === activeClass.id);
   }, [childrenList, activeClass]);
 
   const today = new Date().toISOString().split('T')[0];
+  const myTeacherId = currentUser?.userId || currentUser?.id;
 
   const latestRpms = useMemo(() => {
     return [...rpmPlans]
+      .filter(r => !activeClass || r.classId === activeClass.id || r.teacherId === myTeacherId)
       .sort((a, b) => new Date(b.updatedAt || b.createdAt || 0) - new Date(a.updatedAt || a.createdAt || 0))
-      .slice(0, 2);
-  }, [rpmPlans]);
+      .slice(0, 3);
+  }, [rpmPlans, activeClass, myTeacherId]);
 
   const parentInteractions = useMemo(() => {
     return comments
@@ -182,7 +184,9 @@ export default function TeacherDashboard() {
           >
             <Users size={18} className="text-purple-700" />
             <div className="font-black text-xs text-slate-900 mt-1.5">Data Siswa</div>
-            <div className="text-[11px] font-semibold text-slate-500">{childrenList.length} anak terdaftar</div>
+            <div className="text-[11px] font-semibold text-slate-500">
+              {classStudents.length} di kelas • {childrenList.length} cabang
+            </div>
           </button>
 
           <button
@@ -269,7 +273,10 @@ export default function TeacherDashboard() {
           </div>
 
           <div className="space-y-2">
-            {classStudents.slice(0, 8).map((stu) => {
+            {classStudents.length === 0 ? (
+              <p className="text-xs font-bold text-slate-400 text-center py-4">Belum ada siswa di kelas ini.</p>
+            ) : (
+              classStudents.map((stu) => {
               const todayAtt = attendances.find(a => a.childId === stu.id && a.date === today);
               const curStatus = todayAtt?.status || '';
               return (
@@ -310,9 +317,31 @@ export default function TeacherDashboard() {
                   </div>
                 </div>
               );
-            })}
+            })
+            )}
           </div>
         </div>
+
+        {/* ── 5. Pengumuman & Broadcast Sekolah ── */}
+        {broadcasts.length > 0 && (
+          <div className="k-card p-4 space-y-2.5">
+            <div className="flex items-center gap-2">
+              <Megaphone size={16} className="text-purple-600" />
+              <h3 className="font-black text-sm text-slate-900">
+                Pengumuman Sekolah ({broadcasts.length})
+              </h3>
+            </div>
+            {broadcasts.slice(0, 3).map((bc) => (
+              <div key={bc.id} className="p-3 rounded-xl bg-purple-50/60 border border-purple-100 text-xs">
+                <div className="font-black text-slate-900">{bc.title}</div>
+                <p className="font-semibold text-slate-600 mt-0.5">{bc.message}</p>
+                {bc.createdBy && (
+                  <p className="text-[10px] font-bold text-slate-400 mt-1">Oleh: {bc.createdBy}</p>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
 
         {/* ── 5. Respon & Apresiasi Terbaru Orang Tua ── */}
         {parentInteractions.length > 0 && (

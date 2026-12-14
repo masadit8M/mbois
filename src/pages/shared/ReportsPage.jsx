@@ -13,6 +13,9 @@ export default function ReportsPage() {
   const {
     currentUser,
     currentBranch,
+    branchPrincipal,
+    teachers,
+    parents,
     classList,
     childrenList,
     selectedChild,
@@ -39,11 +42,10 @@ export default function ReportsPage() {
   const visibleStudents = useMemo(() => {
     if (isParent) {
       const ids = currentUser?.childIds || [];
-      const list = childrenList.filter(c => ids.includes(c.id) || c.parentId === myParentId);
-      return list.length > 0 ? list : (selectedChild ? [selectedChild] : []);
+      return childrenList.filter(c => ids.includes(c.id) || c.parentId === myParentId);
     }
     return childrenList;
-  }, [isParent, currentUser, childrenList, myParentId, selectedChild]);
+  }, [isParent, currentUser, childrenList, myParentId]);
 
   const [classFilter, setClassFilter] = useState('ALL');
   const filteredStudents = useMemo(() => {
@@ -68,6 +70,16 @@ export default function ReportsPage() {
     () => visibleStudents.find(c => c.id === activeChildId) || visibleStudents[0] || null,
     [visibleStudents, activeChildId]
   );
+
+  const childParent = useMemo(() => {
+    if (!childObj) return null;
+    return parents.find(p => p.id === childObj.parentId || (p.childIds || []).includes(childObj.id)) || null;
+  }, [parents, childObj]);
+
+  const childTeacher = useMemo(() => {
+    if (!childObj) return null;
+    return teachers.find(t => t.id === childObj.teacherId || t.homeroomClassId === childObj.classId) || null;
+  }, [teachers, childObj]);
 
   // Hasil Tarik Data Otomatis dari Kurikulum Kepsek + RPM + Asesmen Guru + Data Siswa + Respon Ortu
   const autoReport = useMemo(() => {
@@ -372,7 +384,7 @@ export default function ReportsPage() {
               </div>
               <div>
                 <span className="text-slate-500 font-semibold">Kesehatan: </span>
-                <strong className="text-slate-800">{childObj.healthNotes || 'Sehat & Aktif'}</strong>
+                <strong className="text-slate-800">{childObj.healthNotes || 'Belum ada catatan'}</strong>
               </div>
               <div>
                 <span className="text-slate-500 font-semibold">Rekap Kehadiran: </span>
@@ -559,12 +571,16 @@ export default function ReportsPage() {
             <div>
               <div className="font-semibold text-slate-500">Orang Tua / Wali</div>
               <div className="h-14" />
-              <div className="font-black text-slate-900 underline">Wali Murid</div>
+              <div className="font-black text-slate-900 underline">
+                {childParent?.name || childObj.motherName || 'Wali Murid'}
+              </div>
             </div>
             <div>
               <div className="font-semibold text-slate-500">Guru Wali Kelas</div>
               <div className="h-14" />
-              <div className="font-black text-slate-900 underline">Wali Kelas {childObj.className || ''}</div>
+              <div className="font-black text-slate-900 underline">
+                {childTeacher?.name || `Wali Kelas ${childObj.className || ''}`}
+              </div>
             </div>
             <div>
               <div className="font-semibold text-slate-500">Mengetahui, Kepala Sekolah</div>
@@ -576,7 +592,7 @@ export default function ReportsPage() {
                 )}
               </div>
               <div className="font-black text-slate-900 underline">
-                {savedReport?.validatedBy || 'Kepala Sekolah'}
+                {savedReport?.validatedBy || branchPrincipal?.name || 'Kepala Sekolah'}
               </div>
             </div>
           </div>

@@ -438,25 +438,29 @@ export default function UserManagementTab() {
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="text-xs font-black text-slate-900 truncate">{acc.name || acc.username}</p>
-                    <p className="text-[10px] font-bold text-slate-400 truncate">🔑 {acc.username} / {acc.password}</p>
+                    <p className="text-[10px] font-bold text-slate-400 truncate">
+                      🔑 @{acc.username} • {/^[a-f0-9]{64}$/i.test(String(acc.password || '')) ? 'Terenkripsi SHA-256' : 'Aktif'}
+                    </p>
                   </div>
                   <span className={`text-[9px] font-black px-2.5 py-1 rounded-full uppercase ${roleBadge(acc.role)}`}>
                     {acc.role === 'teacher' ? 'Guru' : acc.role === 'parent' ? 'Ortu' : acc.role === 'principal' ? 'Kepsek' : 'Admin'}
                   </span>
                   <button
                     onClick={() => startEdit(acc)}
-                    title="Edit akun"
+                    title="Edit akun / reset password"
                     className="w-8 h-8 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center flex-shrink-0 hover:bg-purple-200 transition-colors"
                   >
                     <Pencil size={14} />
                   </button>
-                  <button
-                    onClick={() => handleDelete(acc)}
-                    title="Hapus akun"
-                    className="w-8 h-8 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center flex-shrink-0 hover:bg-rose-200 transition-colors"
-                  >
-                    <Trash2 size={14} />
-                  </button>
+                  {acc.role !== 'superadmin' && (
+                    <button
+                      onClick={() => handleDelete(acc)}
+                      title="Hapus akun"
+                      className="w-8 h-8 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center flex-shrink-0 hover:bg-rose-200 transition-colors"
+                    >
+                      <Trash2 size={14} />
+                    </button>
+                  )}
                 </div>
               )}
             </div>

@@ -107,6 +107,12 @@ export default function GalleryPage() {
         </div>
 
         {/* Gallery Grid */}
+        {filteredGallery.length === 0 ? (
+          <div className="k-card p-8 text-center text-xs font-bold text-slate-400">
+            Belum ada foto dokumentasi pada kategori ini.
+            {isStaff && ' Klik tombol "Upload" di kanan atas untuk menambahkan dokumentasi pertama.'}
+          </div>
+        ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           {filteredGallery.map((gal) => (
             <div key={gal.id} className="k-card">
@@ -144,6 +150,7 @@ export default function GalleryPage() {
             </div>
           ))}
         </div>
+        )}
       </div>
 
       {/* ── Upload Modal ── */}
@@ -242,9 +249,10 @@ export default function GalleryPage() {
                     onChange={(e) => setEditCategory(e.target.value)}
                     className="k-select"
                   >
-                    <option value="Fasilitas">Fasilitas Sekolah</option>
                     <option value="KBM">Kegiatan Belajar (KBM)</option>
+                    <option value="Hasil Karya">Hasil Karya Siswa</option>
                     <option value="Event">Event Sekolah</option>
+                    <option value="Fasilitas">Fasilitas Sekolah</option>
                     <option value="Prestasi">Prestasi & Piala</option>
                   </select>
                 </div>

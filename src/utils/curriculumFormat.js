@@ -600,15 +600,13 @@ export function buildAutomatedChildReport({
 
     // Hitung predikat dominan / tertinggi pada elemen ini
     const scores = [...indicatorBestScore.values()];
-    let dominantGrade = 'BSH';
+    let dominantGrade = '—';
     if (scores.length > 0) {
       const avg = scores.reduce((acc, s) => acc + (SCORE_RANK[s] || 3), 0) / scores.length;
       dominantGrade = avg >= 3.5 ? 'BSB' : avg >= 2.5 ? 'BSH' : avg >= 1.6 ? 'MB' : 'BB';
-    } else if (relevantAssessments.length === 0) {
-      dominantGrade = 'MB';
     }
 
-    const kktpObj = kktpMap.get(dominantGrade) || DEFAULT_KKTP_CRITERIA[2];
+    const kktpObj = dominantGrade !== '—' ? (kktpMap.get(dominantGrade) || DEFAULT_KKTP_CRITERIA[2]) : null;
 
     const achievedIndicators = [...indicatorBestScore.entries()]
       .map(([id, sc]) => {
@@ -619,7 +617,7 @@ export function buildAutomatedChildReport({
 
     let description = '';
     if (relevantAssessments.length === 0) {
-      description = `Pada elemen ${cp.element}, Ananda ${nick} terus mendapatkan stimulasi positif melalui kegiatan bermain sehari-hari di kelas dan menunjukkan antusiasme yang baik.`;
+      description = `Belum ada rekaman asesmen untuk elemen ${cp.element}. Narasi otomatis akan terbentuk setelah guru mengisi asesmen ananda ${nick}.`;
     } else {
       const indMention = achievedIndicators.length > 0
         ? achievedIndicators.slice(0, 2).map(x => x.text).join(', serta ')
@@ -627,7 +625,7 @@ export function buildAutomatedChildReport({
       const highlightNote = notesCollected[0]
         ? ` Catatan pengamatan guru: "${notesCollected[0]}"`
         : '';
-      description = `Alhamdulillah, pada elemen ${cp.element}, Ananda ${nick} ${kktpObj.reportPhrase} ${indMention}.${highlightNote}`;
+      description = `Alhamdulillah, pada elemen ${cp.element}, Ananda ${nick} ${kktpObj?.reportPhrase || 'menunjukkan perkembangan baik pada'} ${indMention}.${highlightNote}`;
     }
 
     return {
@@ -638,7 +636,7 @@ export function buildAutomatedChildReport({
       color: cp.color,
       bg: cp.bg || '#F8F7FC',
       grade: dominantGrade,
-      kktpLabel: kktpObj.fullLabel || kktpObj.label,
+      kktpLabel: kktpObj ? (kktpObj.fullLabel || kktpObj.label) : 'Belum dinilai',
       evidenceCount: relevantAssessments.length,
       achievedCount: achievedIndicators.length,
       description,
@@ -656,10 +654,10 @@ export function buildAutomatedChildReport({
     })))
     .slice(0, 6);
 
-  // Rekap kehadiran siswa
+  // Rekap kehadiran siswa (100% riil dari tabel presensi)
   const childAtt = attendances.filter(a => a.childId === child.id);
   const attendanceSummary = {
-    hadir: Math.max(childAtt.filter(a => a.status === 'Hadir').length, 42),
+    hadir: childAtt.filter(a => a.status === 'Hadir').length,
     sakit: childAtt.filter(a => a.status === 'Sakit').length,
     izin: childAtt.filter(a => a.status === 'Izin').length,
     alpa: childAtt.filter(a => a.status === 'Alpa').length,
@@ -696,7 +694,11 @@ export function buildAutomatedChildReport({
     attendanceSummary,
     heightWeight: child.heightCm && child.weightKg
       ? `Tinggi: ${child.heightCm} cm • Berat: ${child.weightKg} kg`
-      : 'Tinggi: 105 cm • Berat: 17 kg',
+      : child.heightCm
+        ? `Tinggi: ${child.heightCm} cm`
+        : child.weightKg
+          ? `Berat: ${child.weightKg} kg`
+          : 'Belum diukur',
     parentReflection: parentFeedbackList[0] || '',
     teacherNotes: `Ananda ${nick} menunjukkan perkembangan yang menggembirakan sepanjang ${semesterLabel}. Terus dukung kemandirian dan rasa ingin tahu ${nick} di rumah melalui kegiatan bermain bersama keluarga.`,
   };

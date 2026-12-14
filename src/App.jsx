@@ -5,7 +5,7 @@ import BottomNav from './components/BottomNav';
 import Toast from './components/Toast';
 import './App.css';
 
-// Halaman Utama sesuai Workflow Ramping KB-TK Kurikulum Merdeka
+// Halaman Utama Workflow Ramping MBOIS KB-TK Kurikulum Merdeka
 import Login from './pages/Login';
 import PrincipalDashboard from './pages/principal/PrincipalDashboard';
 import TeacherDashboard from './pages/teacher/TeacherDashboard';
@@ -16,8 +16,6 @@ import StudentsPage from './pages/shared/StudentsPage';
 import GalleryPage from './pages/shared/GalleryPage';
 import ReportsPage from './pages/shared/ReportsPage';
 import AdminDashboard from './pages/admin/AdminDashboard';
-import Messages from './pages/shared/Messages';
-import ChatDetail from './pages/shared/ChatDetail';
 
 function MainLayout() {
   const { isAuthenticated } = useApp();
@@ -79,7 +77,7 @@ function App() {
           <Route path="/" element={<RootRedirect />} />
 
           <Route element={<MainLayout />}>
-            {/* 1. KEPALA SEKOLAH: Upload & Kelola Prota, CP-ATP, KKTP, Indikator + Validasi RPM */}
+            {/* 1. KEPALA SEKOLAH: 4 Pilar Kurikulum (Prota, CP-ATP, KKTP, Indikator), Validasi RPM & Broadcast Cabang */}
             <Route
               path="/principal/dashboard"
               element={
@@ -89,7 +87,7 @@ function App() {
               }
             />
 
-            {/* 2. GURU: Terima Data Kepsek -> Buat RPM (Drag & Centang) + Asesmen & Hasil Asesmen */}
+            {/* 2. GURU: Beranda, Susun RPM Mingguan, Asesmen Otentik & Hasil Asesmen */}
             <Route
               path="/teacher/dashboard"
               element={
@@ -115,7 +113,7 @@ function App() {
               }
             />
 
-            {/* 3. YANG TETAP: Dashboard Orang Tua, Data Siswa, Galeri, Laporan (Auto-Pull) */}
+            {/* 3. ORANG TUA & HALAMAN BERSAMA */}
             <Route
               path="/parent/dashboard"
               element={
@@ -128,7 +126,7 @@ function App() {
             <Route path="/gallery" element={<GalleryPage />} />
             <Route path="/reports" element={<ReportsPage />} />
 
-            {/* Admin Sekolah (Kelola Akun & Cabang) */}
+            {/* 4. SUPERADMIN: Kelola Akun, Cabang, Broadcast, Running Text & Galeri */}
             <Route
               path="/admin/dashboard"
               element={
@@ -137,14 +135,6 @@ function App() {
                 </ProtectedRoute>
               }
             />
-
-            {/* Pesan & Redirect Kompatibilitas Rute Lama */}
-            <Route path="/messages" element={<Messages />} />
-            <Route path="/chat/:chatId" element={<ChatDetail />} />
-            <Route path="/teacher/planning" element={<Navigate to="/teacher/rpm" replace />} />
-            <Route path="/teacher/curriculum" element={<Navigate to="/teacher/rpm" replace />} />
-            <Route path="/teacher/evaluations" element={<Navigate to="/reports" replace />} />
-            <Route path="/parent/evaluations" element={<Navigate to="/reports" replace />} />
           </Route>
 
           <Route path="*" element={<Navigate to="/" replace />} />

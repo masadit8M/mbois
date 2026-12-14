@@ -105,10 +105,10 @@ export default function StudentsPage() {
       nis: stu.nis || '',
       nisn: stu.nisn || '',
       classId: stu.classId || classList[0]?.id || '',
-      heightCm: stu.heightCm || 104,
-      weightKg: stu.weightKg || 16,
+      heightCm: stu.heightCm ?? '',
+      weightKg: stu.weightKg ?? '',
       hobby: stu.hobby || '',
-      healthNotes: stu.healthNotes || 'Sehat, aktif, imunisasi lengkap',
+      healthNotes: stu.healthNotes || '',
       motherName: stu.motherName || '',
       fatherName: stu.fatherName || '',
       parentPhone: stu.parentPhone || '',
@@ -121,8 +121,8 @@ export default function StudentsPage() {
     if (!editStudent) return;
     updateChildProfile(editStudent.id, {
       ...editForm,
-      heightCm: Number(editForm.heightCm) || 104,
-      weightKg: Number(editForm.weightKg) || 16,
+      heightCm: editForm.heightCm !== '' && editForm.heightCm !== null ? Number(editForm.heightCm) : null,
+      weightKg: editForm.weightKg !== '' && editForm.weightKg !== null ? Number(editForm.weightKg) : null,
     });
     setEditStudent(null);
   };
@@ -297,21 +297,21 @@ export default function StudentsPage() {
                     <Ruler size={14} className="text-sky-600 flex-shrink-0" />
                     <div>
                       <div className="text-[10px] font-bold text-slate-400">Tinggi</div>
-                      <div className="font-black text-slate-800">{stu.heightCm || 105} cm</div>
+                      <div className="font-black text-slate-800">{stu.heightCm ? `${stu.heightCm} cm` : '—'}</div>
                     </div>
                   </div>
                   <div className="flex items-center gap-1.5">
                     <Scale size={14} className="text-emerald-600 flex-shrink-0" />
                     <div>
                       <div className="text-[10px] font-bold text-slate-400">Berat</div>
-                      <div className="font-black text-slate-800">{stu.weightKg || 17} kg</div>
+                      <div className="font-black text-slate-800">{stu.weightKg ? `${stu.weightKg} kg` : '—'}</div>
                     </div>
                   </div>
                   <div className="flex items-center gap-1.5 min-w-0">
                     <HeartPulse size={14} className="text-pink-600 flex-shrink-0" />
                     <div className="min-w-0">
                       <div className="text-[10px] font-bold text-slate-400">Minat</div>
-                      <div className="font-black text-slate-800 truncate">{stu.hobby || 'Bermain'}</div>
+                      <div className="font-black text-slate-800 truncate">{stu.hobby || '—'}</div>
                     </div>
                   </div>
                 </div>

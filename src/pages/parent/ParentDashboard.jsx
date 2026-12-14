@@ -19,7 +19,6 @@ export default function ParentDashboard() {
     indicators,
     rpmPlans,
     assessments,
-    dailyReports,
     attendances,
     parentResponses,
     comments,
@@ -29,9 +28,8 @@ export default function ParentDashboard() {
   const myParentId = currentUser?.userId || currentUser?.id;
   const myChildren = useMemo(() => {
     const ids = currentUser?.childIds || [];
-    const list = childrenList.filter(c => ids.includes(c.id) || c.parentId === myParentId);
-    return list.length > 0 ? list : (selectedChild ? [selectedChild] : childrenList.slice(0, 1));
-  }, [childrenList, currentUser, myParentId, selectedChild]);
+    return childrenList.filter(c => ids.includes(c.id) || c.parentId === myParentId);
+  }, [childrenList, currentUser, myParentId]);
 
   const activeChild = useMemo(() => {
     return myChildren.find(c => c.id === selectedChild?.id) || myChildren[0] || null;
@@ -49,13 +47,12 @@ export default function ParentDashboard() {
     return attendances.find(a => a.childId === activeChild.id && a.date === today);
   }, [attendances, activeChild, today]);
 
-  // RPM Minggu Ini untuk Kelas Ananda
+  // RPM Minggu Ini khusus untuk Kelas Ananda
   const activeRpm = useMemo(() => {
-    if (!activeChild) return rpmPlans[0] || null;
+    if (!activeChild) return null;
     return (
       rpmPlans.find(r => r.classId === activeChild.classId && r.status === 'approved') ||
       rpmPlans.find(r => r.classId === activeChild.classId) ||
-      rpmPlans[0] ||
       null
     );
   }, [rpmPlans, activeChild]);
@@ -87,14 +84,6 @@ export default function ParentDashboard() {
       })
       .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
   }, [assessments, activeChild, feedFilter]);
-
-  const childDailyNotes = useMemo(() => {
-    if (!activeChild) return [];
-    return dailyReports
-      .filter(d => d.childId === activeChild.id)
-      .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')))
-      .slice(0, 2);
-  }, [dailyReports, activeChild]);
 
   if (!activeChild) {
     return (
@@ -135,10 +124,14 @@ export default function ParentDashboard() {
                 <span className="bg-white/20 px-2.5 py-0.5 rounded-full text-white">
                   {activeChild.className || activeChild.class}
                 </span>
-                <span>• {activeChild.age || '5 Tahun'}</span>
-                <span>• TB {activeChild.heightCm || 105} cm / BB {activeChild.weightKg || 17} kg</span>
+                {activeChild.age && <span>• {activeChild.age}</span>}
+                {(activeChild.heightCm || activeChild.weightKg) && (
+                  <span>
+                    • TB {activeChild.heightCm ?? '-'} cm / BB {activeChild.weightKg ?? '-'} kg
+                  </span>
+                )}
                 <span className="bg-emerald-400/30 border border-emerald-200/40 px-2.5 py-0.5 rounded-full text-white">
-                  Hari ini: {todayAtt?.status || 'Hadir'}
+                  Hari ini: {todayAtt?.status || 'Belum diabsen'}
                 </span>
               </div>
             </div>
@@ -394,23 +387,6 @@ export default function ParentDashboard() {
             })
           )}
         </div>
-
-        {/* Catatan Harian Tambahan (Bila Ada) */}
-        {childDailyNotes.length > 0 && (
-          <div className="k-card p-4 space-y-2.5">
-            <h3 className="font-black text-sm text-slate-900">📒 Catatan Rutinitas Harian</h3>
-            {childDailyNotes.map((dr) => (
-              <div key={dr.id} className="p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs space-y-1">
-                <div className="flex items-center justify-between font-black text-slate-800">
-                  <span>Mood: {dr.mood}</span>
-                  <span className="text-slate-400">{dr.date}</span>
-                </div>
-                {dr.activities && <p className="font-semibold text-slate-600">{dr.activities}</p>}
-                {dr.teacherNotes && <p className="font-bold text-purple-800">Pesan Guru: {dr.teacherNotes}</p>}
-              </div>
-            ))}
-          </div>
-        )}
 
         {/* Pengumuman Sekolah */}
         {broadcasts.length > 0 && (
